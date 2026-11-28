@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -14,6 +14,7 @@ import {
   Hammer,
   MapPin,
   MessageCircle,
+  Play,
   Rocket,
   ShieldCheck,
   Signal,
@@ -274,6 +275,17 @@ function Landing() {
                 </span>
               </span>
             </a>
+            <Link to="/app" className="hero-secondary" aria-label="Try Live Demo">
+              <span className="ai-icon-wrap">
+                <Play className="hero-ai-icon h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="button-label-roller">
+                <span className="button-label-track">
+                  <span>Try Live Demo</span>
+                  <span aria-hidden="true">Try Live Demo</span>
+                </span>
+              </span>
+            </Link>
           </div>
 
           <div className="hero-stage hero-showcase relative mt-7 w-full">

@@ -4,10 +4,11 @@ import { AppEntry } from "@/components/AppEntry";
 export const Route = createFileRoute("/app")({
   head: () => ({
     meta: [
-      { title: "Anga App - Find work, hire workers" },
+      { title: "CampusOps AI Demo" },
       {
         name: "description",
-        content: "Find local daily-wage work or hire trusted workers near you.",
+        content:
+          "Explore the CampusOps AI demo with a student, administrator, or maintenance role.",
       },
     ],
   }),

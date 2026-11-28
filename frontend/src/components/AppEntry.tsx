@@ -1,101 +1,193 @@
-import { useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  GraduationCap,
+  LogOut,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { useEffect, useState } from "react";
-import { OnboardingCarousel } from "@/components/OnboardingCarousel";
-import { api } from "@/lib/api";
-import { setAuthMode } from "@/lib/session";
-import { useT, type Lang } from "@/lib/i18n";
+import {
+  clearCampusDemoRole,
+  getCampusDemoRole,
+  setCampusDemoRole,
+  type CampusDemoRole,
+} from "@/lib/campusDemoSession";
+
+const demoRoles: Array<{
+  id: CampusDemoRole;
+  title: string;
+  description: string;
+  buttonLabel: string;
+  icon: LucideIcon;
+}> = [
+  {
+    id: "student-faculty",
+    title: "Student / Faculty",
+    description: "Report campus issues and track maintenance requests.",
+    buttonLabel: "Continue as Student",
+    icon: GraduationCap,
+  },
+  {
+    id: "facility-administrator",
+    title: "Facility Administrator",
+    description: "Manage complaints, prioritise issues and assign maintenance teams.",
+    buttonLabel: "Continue as Admin",
+    icon: ShieldCheck,
+  },
+  {
+    id: "maintenance-staff",
+    title: "Maintenance Staff",
+    description: "View assigned tasks, update repairs and submit evidence.",
+    buttonLabel: "Continue as Maintenance Staff",
+    icon: Wrench,
+  },
+];
 
 export function AppEntry() {
-  const navigate = useNavigate();
-  const [showSplash, setShowSplash] = useState(true);
-  const { hasSelectedLanguage, lang, setLang, t } = useT();
+  const [selectedRole, setSelectedRole] = useState<CampusDemoRole | null>(null);
+  const [sessionLoaded, setSessionLoaded] = useState(false);
 
   useEffect(() => {
-    void api.warmup();
+    setSelectedRole(getCampusDemoRole());
+    setSessionLoaded(true);
   }, []);
 
-  useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const splashTimer = window.setTimeout(() => setShowSplash(false), reduceMotion ? 700 : 2200);
-
-    return () => window.clearTimeout(splashTimer);
-  }, []);
-
-  const completeOnboarding = () => {
-    setAuthMode("signup");
-    navigate({ to: "/auth/signup", replace: true });
+  const enterDemo = (role: CampusDemoRole) => {
+    setCampusDemoRole(role);
+    setSelectedRole(role);
   };
 
-  if (showSplash) {
-    return (
-      <main
-        className="anga-app-shell app-splash grid h-[100dvh] place-items-center overflow-hidden bg-background text-foreground"
-        aria-label="Anga is opening"
-      >
-        <span className="app-splash-glow" aria-hidden="true" />
-        <span className="auth-brand app-splash-word relative text-[3.25rem] leading-none tracking-[-0.055em] text-primary">
-          anga
-        </span>
-      </main>
-    );
-  }
+  const switchRole = () => {
+    clearCampusDemoRole();
+    setSelectedRole(null);
+  };
 
-  if (hasSelectedLanguage === null) return null;
-
-  if (!hasSelectedLanguage) {
-    return (
-      <div className="app-onboarding-enter relative h-[100dvh] overflow-hidden overscroll-none">
-        <LanguagePicker lang={lang} onSelect={setLang} t={t} />
-      </div>
-    );
-  }
+  const activeRole = demoRoles.find((role) => role.id === selectedRole);
 
   return (
-    <div className="app-onboarding-enter relative h-[100dvh] overflow-hidden overscroll-none">
-      <OnboardingCarousel onComplete={completeOnboarding} />
-    </div>
-  );
-}
+    <main className="campus-demo-stage">
+      <Link to="/" className="campus-demo-back" aria-label="Return to CampusOps AI homepage">
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <span>Back to campus</span>
+      </Link>
 
-function LanguagePicker({
-  lang,
-  onSelect,
-  t,
-}: {
-  lang: Lang;
-  onSelect: (language: Lang) => void;
-  t: ReturnType<typeof useT>["t"];
-}) {
-  return (
-    <div className="absolute inset-0 z-50 grid place-items-center bg-foreground/35 px-6 backdrop-blur-sm">
-      <section
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="language-picker-title"
-        className="w-full max-w-sm rounded-3xl bg-card p-6 text-center shadow-2xl"
-      >
-        <span className="auth-brand text-3xl tracking-[-0.045em] text-primary">anga</span>
-        <h1 id="language-picker-title" className="mt-5 text-2xl font-bold tracking-tight">
-          {t("chooseLanguage")}
-        </h1>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">{t("languagePrompt")}</p>
-        <div className="mt-6 grid gap-3">
-          {(["en", "hi"] as const).map((language) => (
-            <button
-              key={language}
-              type="button"
-              onClick={() => onSelect(language)}
-              className={`min-h-14 rounded-2xl border px-5 text-left text-base font-semibold transition active:scale-[0.98] ${
-                lang === language
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background text-foreground"
-              }`}
-            >
-              {language === "en" ? "English" : "हिंदी"}
-            </button>
-          ))}
+      <div className="phone-shell campus-demo-phone" aria-label="CampusOps AI mobile demo">
+        <div className="phone-highlight" />
+        <div className="phone-screen campus-demo-screen">
+          <div className="phone-status-bar campus-demo-status" aria-hidden="true">
+            <span className="phone-status-time">9:41</span>
+            <span className="phone-dynamic-island">
+              <span className="phone-island-camera" />
+            </span>
+            <span className="phone-status-icons">
+              <span className="phone-signal">
+                <span />
+                <span />
+                <span />
+                <span />
+              </span>
+              <span className="phone-wifi" />
+              <span className="phone-battery">
+                <span />
+              </span>
+            </span>
+          </div>
+
+          <div className="campus-demo-content">
+            <section className="campus-demo-blue-panel">
+              <div className="campus-demo-brand">
+                <span className="campus-demo-brand-icon">
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span>CampusOps AI</span>
+              </div>
+              <p className="campus-demo-eyebrow">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                Campus services, connected
+              </p>
+              <h1>Welcome to CampusOps AI</h1>
+              <p className="campus-demo-subtitle">Smarter campus maintenance starts here.</p>
+            </section>
+
+            {!sessionLoaded ? (
+              <section className="campus-demo-sheet campus-demo-loading" role="status">
+                <span className="campus-demo-loader" aria-hidden="true" />
+                <p>Preparing your demo…</p>
+              </section>
+            ) : activeRole ? (
+              <section className="campus-demo-sheet campus-demo-active" aria-live="polite">
+                <span className="campus-demo-active-icon">
+                  <activeRole.icon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <span className="campus-demo-overline">
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  Demo access ready
+                </span>
+                <h2>You’re exploring as {activeRole.title}</h2>
+                <p className="campus-demo-active-description">{activeRole.description}</p>
+                <div className="campus-demo-note">
+                  Your demo role is saved on this device. Campus workflows will be added in a later
+                  step.
+                </div>
+                <button type="button" onClick={switchRole} className="campus-demo-primary">
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  Log out / Switch Role
+                </button>
+                <Link to="/" className="campus-demo-home-link">
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  Return to homepage
+                </Link>
+              </section>
+            ) : (
+              <section className="campus-demo-sheet" aria-labelledby="demo-role-title">
+                <div className="campus-demo-section-heading">
+                  <div>
+                    <h2 id="demo-role-title">Choose your role</h2>
+                    <p>Select a profile to explore the demo</p>
+                  </div>
+                  <span className="campus-demo-role-count">03 roles</span>
+                </div>
+
+                <div className="campus-demo-role-list">
+                  {demoRoles.map((role) => (
+                    <button
+                      key={role.id}
+                      type="button"
+                      onClick={() => enterDemo(role.id)}
+                      className="campus-demo-role-card"
+                    >
+                      <span className="campus-demo-role-icon">
+                        <role.icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="campus-demo-role-copy">
+                        <span className="campus-demo-role-title">{role.title}</span>
+                        <span className="campus-demo-role-description">{role.description}</span>
+                        <span className="campus-demo-role-action">
+                          {role.buttonLabel}
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+
+                <p className="campus-demo-no-login">No registration or password needed</p>
+                <Link to="/" className="campus-demo-home-link">
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  Return to homepage
+                </Link>
+              </section>
+            )}
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+
+      <p className="campus-demo-stage-caption">A connected campus, one step at a time</p>
+    </main>
   );
 }
