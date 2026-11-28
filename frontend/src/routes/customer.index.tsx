@@ -110,7 +110,7 @@ function CustomerHome() {
   const popularWorkers = (
     visibleWorkers.length > 4 ? visibleWorkers.slice(4, 8) : visibleWorkers
   ).slice(0, 4);
-  const customerName = String(profile?.name || "Demo Customer");
+  const customerName = String(profile?.name || "Sample Customer");
   const customerAddress = String(profile?.address || profile?.location || "Add hiring location");
   const customerPhoto = typeof profile?.photoUrl === "string" ? profile.photoUrl : "";
   const customerInitial = customerName.trim().charAt(0).toUpperCase() || "C";

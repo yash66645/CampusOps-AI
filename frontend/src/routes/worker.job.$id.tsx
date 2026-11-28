@@ -44,7 +44,11 @@ function JobDetails() {
       .job(id)
       .then((result) => setApiJob(result.job))
       .catch((requestError) =>
-        setError(requestError instanceof Error ? requestError.message : "Using demo job"),
+        setError(
+          requestError instanceof Error
+            ? requestError.message
+            : "Showing illustrative job information.",
+        ),
       )
       .finally(() => setLoading(false));
   }, [id]);
@@ -166,7 +170,7 @@ function JobDetails() {
         <main className="mx-1.5 min-h-[70dvh] rounded-t-[2.5rem] bg-background px-4 pb-5 pt-5">
           {error && (
             <div className="mb-4 rounded-[1.25rem] bg-amber-50 px-4 py-3 text-xs text-amber-700">
-              Live details are unavailable, so demo job information is shown.
+              Live details are unavailable, so illustrative job information is shown.
             </div>
           )}
 

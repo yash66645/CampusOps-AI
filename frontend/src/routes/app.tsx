@@ -4,11 +4,11 @@ import { AppEntry } from "@/components/AppEntry";
 export const Route = createFileRoute("/app")({
   head: () => ({
     meta: [
-      { title: "CampusOps AI Demo" },
+      { title: "CampusOps AI | Campus Services" },
       {
         name: "description",
         content:
-          "Explore the CampusOps AI demo with a student, administrator, or maintenance role.",
+          "Explore CampusOps AI campus services as a student, administrator, or maintenance team member.",
       },
     ],
   }),

@@ -199,15 +199,15 @@ export function AuthFormPage({ mode }: AuthFormPageProps) {
       setRole(result.user.role);
       setProfileComplete(result.user.role, true);
       saveProfile(result.user.role, {
-        name: result.user.name || (role === "customer" ? "Demo Customer" : "Demo Worker"),
+        name: result.user.name || (role === "customer" ? "Sample Customer" : "Sample Worker"),
         phone: result.user.phone || "1234567890",
         location: result.user.location || "",
         address: result.user.address || "",
       });
-      toast.success("Demo login ready");
+      toast.success("Quick access ready");
       navigate({ to: role === "customer" ? "/customer" : "/worker" });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Demo login failed");
+      toast.error(error instanceof Error ? error.message : "Quick access failed");
     } finally {
       setDemoLoading(null);
     }
@@ -450,7 +450,7 @@ export function AuthFormPage({ mode }: AuthFormPageProps) {
 
         <div className="auth-reference-divider my-4 flex items-center gap-3 text-[0.7rem]">
           <span className="h-px flex-1 bg-border" />
-          <span>Or use a demo account</span>
+          <span>Or use a sample account</span>
           <span className="h-px flex-1 bg-border" />
         </div>
 
@@ -462,7 +462,7 @@ export function AuthFormPage({ mode }: AuthFormPageProps) {
             className="auth-reference-demo flex min-h-10 items-center justify-center gap-2 rounded-xl px-3 text-xs transition active:scale-[0.98]"
           >
             {demoLoading === "worker" && <Loader2 className="h-4 w-4 animate-spin" />}
-            Demo Worker
+            Sample Worker
           </button>
           <button
             type="button"
@@ -471,7 +471,7 @@ export function AuthFormPage({ mode }: AuthFormPageProps) {
             className="auth-reference-demo flex min-h-10 items-center justify-center gap-2 rounded-xl px-3 text-xs transition active:scale-[0.98]"
           >
             {demoLoading === "customer" && <Loader2 className="h-4 w-4 animate-spin" />}
-            Demo Customer
+            Sample Customer
           </button>
         </div>
       </div>

@@ -327,7 +327,7 @@ function WorkerHome() {
 
           {usingFallback && (
             <p className="mx-4 rounded-full bg-primary/10 px-4 py-2 text-center text-[11px] text-primary">
-              Showing nearby demo jobs while live jobs load.
+              Showing illustrative nearby jobs while live listings load.
             </p>
           )}
 

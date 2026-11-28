@@ -415,7 +415,7 @@ function Assistant() {
 
               {error && (
                 <p className="rounded-[1.25rem] border border-amber-100 bg-amber-50/90 px-4 py-3 text-xs text-amber-700">
-                  Live results are unavailable, so Anga is showing relevant demo matches.
+                  Live results are unavailable, so illustrative matches are shown.
                 </p>
               )}
 

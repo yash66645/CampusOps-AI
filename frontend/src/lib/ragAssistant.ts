@@ -38,7 +38,7 @@ const helpSources: RagSource[] = [
     id: "help-otp",
     type: "help",
     title: "Mobile OTP login",
-    body: "Anga uses mobile number and OTP for login. No email or password is needed. In local demo mode the OTP is 1234 after Send OTP succeeds.",
+    body: "Anga uses mobile number and OTP for login. No email or password is needed. In the local test environment the OTP is 1234 after Send OTP succeeds.",
     actionLabel: "Login",
     actionTo: "/role-selection",
   },

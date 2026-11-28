@@ -8,7 +8,7 @@ type PhoneMockupProps = {
 
 export function PhoneMockup({
   src = "/app",
-  title = "anga app demo",
+  title = "CampusOps AI app preview",
   className = "",
 }: PhoneMockupProps) {
   const shellRef = useRef<HTMLDivElement>(null);
