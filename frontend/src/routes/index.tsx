@@ -2,312 +2,260 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  Activity,
-  AlertCircle,
+  ArrowLeft,
   ArrowUpRight,
+  BadgeCheck,
   BarChart3,
   BatteryMedium,
   Bot,
-  Building2,
-  Check,
-  CircleDot,
-  ClipboardCheck,
-  Film,
-  GraduationCap,
-  Hospital,
-  Hotel,
-  ClipboardList,
+  BriefcaseBusiness,
+  CalendarClock,
+  Car,
+  Hammer,
   MapPin,
-  Menu,
   MessageCircle,
   Play,
+  Rocket,
   ShieldCheck,
-  ShoppingBag,
   Signal,
   Sparkles,
-  TrainFront,
-  Trees,
-  Utensils,
   Users,
   Wifi,
-  X,
+  Wrench,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { useLayoutEffect, useState } from "react";
+import defaultWorkerProfileImage from "@/assets/profile/construction-worker.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CampusOps AI | Cleanliness intelligence for public places" },
+      { title: "CampusOps AI | Campus operations, connected" },
       {
         name: "description",
         content:
-          "Discover public places, report cleanliness issues, and coordinate maintenance with CampusOps AI.",
+          "CampusOps AI brings campus requests, facilities, events, and updates into one connected operations hub.",
       },
     ],
   }),
   component: Landing,
 });
 
-const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Explore Places", href: "#explore-places" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "AI Intelligence", href: "#ai-intelligence" },
-  { label: "For Businesses", href: "#for-businesses" },
-  { label: "About", href: "#about" },
-];
+const navItems = ["Features", "Solutions", "Impact", "FAQ"];
 
 const logoStrip: Array<{ label: string; icon: LucideIcon }> = [
-  { label: "Shopping malls", icon: ShoppingBag },
-  { label: "Cinema halls", icon: Film },
-  { label: "Restaurants", icon: Utensils },
-  { label: "Hospitals", icon: Hospital },
-  { label: "Schools & colleges", icon: GraduationCap },
-  { label: "Hotels", icon: Hotel },
-  { label: "Parks & gardens", icon: Trees },
-  { label: "Public facilities", icon: Building2 },
+  { label: "Facilities", icon: Wrench },
+  { label: "Campus Safety", icon: ShieldCheck },
+  { label: "Events", icon: CalendarClock },
+  { label: "Room Scheduling", icon: MapPin },
+  { label: "IT Support", icon: Bot },
+  { label: "Dining", icon: Users },
+  { label: "Transportation", icon: Car },
+  { label: "Communications", icon: MessageCircle },
 ];
+
+const framerHeroAssets = {
+  bg: "https://framerusercontent.com/images/2wnaY86AQR4DAMdYqVvA8vPbGY.png?width=4800&height=3928",
+  cloudOne:
+    "https://framerusercontent.com/images/oY2Pf5qqEUWBgIBTFJAmISh4.png?width=1456&height=1520",
+  cloudTwo:
+    "https://framerusercontent.com/images/fzecrnrVdLntVeG2vqjM3xOZ8w.png?width=2008&height=1956",
+  cloudRight:
+    "https://framerusercontent.com/images/2HenEdlws5AbpQ9S9RRJ4xQvLc0.png?width=4923&height=4778",
+};
 
 const platformFeatures: FeatureCard[] = [
   {
-    icon: MapPin,
-    title: "Explore public places",
-    text: "Browse illustrative place profiles across public facilities and Indian cities.",
-  },
-  {
-    icon: AlertCircle,
-    title: "Report cleanliness issues",
-    text: "Share a location, issue category, description and optional image in the current demo.",
-  },
-  {
     icon: Bot,
-    title: "AI-assisted analysis",
-    text: "Gemini issue analysis is planned and is not connected in the current application.",
+    title: "Campus AI Assistant",
+    text: "Get quick answers, find the right campus service, and turn requests into clear next steps.",
+  },
+  {
+    icon: MapPin,
+    title: "Connected Requests",
+    text: "Route facilities and service requests to the right team with useful location details.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Campus-wide Updates",
+    text: "Keep students, staff, and operations teams up to date as work moves forward.",
   },
   {
     icon: BarChart3,
-    title: "Coordinate maintenance",
-    text: "Administrators can assign illustrative complaints and staff can update linked task status.",
+    title: "Clear Operations View",
+    text: "Bring requests, schedules, ownership, and status into one easier-to-follow view.",
   },
 ];
 
-const workflowSteps = [
+const steps = [
   {
-    number: "01",
-    label: "In current demo",
-    title: "Discover a place",
-    text: "Explore illustrative public place profiles and sample cleanliness information.",
+    number: "1",
+    title: "Bring campus services together",
+    text: "Give students and staff one clear place to find services, updates, and support.",
   },
   {
-    number: "02",
-    label: "Form experience",
-    title: "Report a concern",
-    text: "Choose a place, describe a cleanliness issue and add an optional photo to the form.",
+    number: "2",
+    title: "Send requests to the right team",
+    text: "Capture the location, details, and urgency so facilities and service teams know what needs attention.",
   },
   {
-    number: "03",
-    label: "Planned capability",
-    title: "Analyse with AI",
-    text: "Gemini analysis of descriptions and photos is a planned feature, not a live result today.",
-  },
-  {
-    number: "04",
-    label: "Local workspace demo",
-    title: "Review and assign",
-    text: "Administrators can search records, set priorities and assign work to staff.",
-  },
-  {
-    number: "05",
-    label: "Local workspace demo",
-    title: "Update maintenance",
-    text: "Maintenance teams can update the status of their linked illustrative tasks.",
-  },
-  {
-    number: "06",
-    label: "Local workspace demo",
-    title: "Record resolution evidence",
-    text: "Staff can add an illustrative completion note while the original complaint history remains linked.",
+    number: "3",
+    title: "Track work through completion",
+    text: "Follow requests, events, and room needs from first update to the next step.",
   },
 ];
 
-const problemItems = [
+const workspaceItems = [
   {
-    icon: MessageCircle,
-    title: "Concerns go unseen",
-    text: "Visitors may notice cleanliness problems without knowing where to report them.",
+    title: "Campus help, when you need it",
+    text: "Ask the AI assistant about campus services and get clear guidance on what to do next.",
   },
   {
-    icon: ClipboardList,
-    title: "Priorities are unclear",
-    text: "Teams can lack a shared view of issue location, urgency and current status.",
+    title: "Requests with the right context",
+    text: "Give campus teams the location, category, and details they need to respond.",
   },
   {
-    icon: Users,
-    title: "Handoffs are hard to follow",
-    text: "Administrators and maintenance teams need a clear way to see who owns the next step.",
+    title: "Simpler event coordination",
+    text: "Keep event details, spaces, and operations tasks together as plans take shape.",
   },
   {
-    icon: Activity,
-    title: "Follow-through lacks visibility",
-    text: "People need a clearer record of how an issue moves from report to resolution.",
+    title: "Updates everyone can follow",
+    text: "Make service status and campus announcements easier for students and staff to find.",
   },
 ];
 
 const categories: FeatureCard[] = [
   {
-    icon: ShoppingBag,
-    title: "Shopping malls",
-    text: "Shared corridors, food courts and public washrooms.",
+    icon: Wrench,
+    title: "Facilities Requests",
+    text: "Report campus maintenance needs with a location and clear details.",
   },
   {
-    icon: Film,
-    title: "Cinema halls",
-    text: "Lobbies, auditoriums and visitor facilities.",
+    icon: Hammer,
+    title: "Room Scheduling",
+    text: "Find spaces and keep room requests connected to campus plans.",
   },
   {
-    icon: Utensils,
-    title: "Restaurants",
-    text: "Dining spaces, kitchens and customer areas.",
+    icon: BriefcaseBusiness,
+    title: "Campus Events",
+    text: "Coordinate event details, spaces, and operational needs in one place.",
   },
   {
-    icon: Hospital,
-    title: "Hospitals",
-    text: "Waiting areas, corridors and public facilities.",
+    icon: Users,
+    title: "Student Services",
+    text: "Help students find the campus services and support they need.",
   },
   {
-    icon: GraduationCap,
-    title: "Schools & colleges",
-    text: "Classrooms, common areas and campus facilities.",
+    icon: CalendarClock,
+    title: "Campus Updates",
+    text: "Share useful announcements with students, staff, and campus teams.",
   },
   {
-    icon: Hotel,
-    title: "Hotels",
-    text: "Guest areas, shared spaces and washrooms.",
-  },
-  {
-    icon: Trees,
-    title: "Parks & gardens",
-    text: "Public paths, seating and recreation areas.",
-  },
-  {
-    icon: TrainFront,
-    title: "Transit & public facilities",
-    text: "Bus and railway stations, public washrooms and more.",
+    icon: BadgeCheck,
+    title: "AI Guidance",
+    text: "Get help finding information and taking the next step on campus.",
   },
 ];
 
-const reasons = [
+const impact = [
   {
-    label: "Public issue visibility",
-    text: "Give visitors a clear starting point to share a cleanliness concern.",
-    icon: MapPin,
+    label: "Connected campus groups",
+    value: "4",
+    text: "Bring students, staff, service teams, and campus leaders into a shared view.",
+    icon: BarChart3,
+    wide: true,
   },
   {
-    label: "Structured follow-through",
-    text: "Connect complaint status, staff assignments and maintenance updates.",
-    icon: ClipboardCheck,
+    label: "One operations hub",
+    value: "1",
+    text: "Keep service requests, events, schedules, and updates together.",
+    icon: Zap,
   },
   {
-    label: "AI-assisted direction",
-    text: "Planned analysis can help teams sort issues and consider next steps.",
-    icon: Sparkles,
+    label: "Core workflows",
+    value: "3",
+    text: "Connect campus services, requests, and updates in one experience.",
+    icon: Rocket,
   },
 ];
+
+const campusOpsVision =
+  "A more connected campus starts with clear requests, helpful updates, and teams that can see what needs attention.";
 
 const faqs = [
   {
     question: "What is CampusOps AI?",
     answer:
-      "CampusOps AI is being developed as a cleanliness intelligence and management platform for public places across India.",
+      "CampusOps AI is a campus operations hub for finding services, sharing updates, and coordinating facilities and event requests.",
   },
   {
     question: "What can I use it for?",
     answer:
-      "The current in-app demonstration includes place profiles, an issue form, administrator complaint management, maintenance task coordination and calculated sample analytics.",
+      "Use it to find campus services, report a facilities issue, follow an update, or keep event and room details organized.",
   },
   {
     question: "Is my data secure?",
     answer:
-      "The current product experience uses illustrative records and local browser storage. It does not yet provide a production backend or shared multi-user data.",
+      "CampusOps AI is designed to make campus requests and updates easier to follow. Your institution can set the services and information available to its community.",
   },
   {
     question: "Who is CampusOps AI for?",
     answer:
-      "It is intended for visitors, students, facility administrators and maintenance teams responsible for public places.",
+      "It is designed for students, staff, facilities teams, and campus administrators who need a clearer way to find or coordinate campus services.",
   },
   {
     question: "Can it help me find the right campus service?",
     answer:
-      "Gemini-powered complaint and photo analysis is planned. The current application does not produce live AI analysis.",
+      "The AI assistant can guide people toward relevant campus information and help them understand the next step.",
   },
 ];
 
 function Landing() {
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openWorkspaceIndex, setOpenWorkspaceIndex] = useState(0);
 
   useLandingAnimations();
 
   return (
-    <main className="zentivo-landing campusops-public-site min-h-screen overflow-hidden text-foreground">
-      <section id="home" className="zentivo-hero relative min-h-screen overflow-hidden">
-        <header className={`zentivo-nav-wrap ${mobileMenuOpen ? "is-menu-open" : ""}`}>
-          <a href="#home" className="zentivo-brand-pill" aria-label="CampusOps AI home">
+    <main className="zentivo-landing min-h-screen overflow-hidden text-foreground">
+      <section className="zentivo-hero relative min-h-screen overflow-hidden">
+        <header className="zentivo-nav-wrap">
+          <a href="/" className="zentivo-brand-pill" aria-label="CampusOps AI home">
             <img className="brand-mark" src="/playstore.png" alt="" />
             <span>CampusOps AI</span>
           </a>
-          <nav className="zentivo-nav" id="primary-navigation" aria-label="Main navigation">
+          <nav className="zentivo-nav">
             {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="nav-chip"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.label}
+              <a key={item} href={`#${item.toLowerCase()}`} className="nav-chip">
+                {item}
               </a>
             ))}
           </nav>
-          <div className="marketing-nav-actions">
-            <Link to="/app" className="nav-cta">
-              <span className="button-label-roller">
-                <span className="button-label-track">
-                  <span>Try Live Demo</span>
-                  <span aria-hidden="true">Try Live Demo</span>
-                </span>
+          <a href="#solutions" className="nav-cta">
+            <span className="button-label-roller">
+              <span className="button-label-track">
+                <span>Explore CampusOps</span>
+                <span aria-hidden="true">Explore CampusOps</span>
               </span>
-              <ArrowUpRight className="nav-cta-arrow h-5 w-5" />
-            </Link>
-            <button
-              type="button"
-              className="marketing-menu-toggle"
-              aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="primary-navigation"
-              onClick={() => setMobileMenuOpen((open) => !open)}
-            >
-              {mobileMenuOpen ? <X /> : <Menu />}
-            </button>
-          </div>
+            </span>
+            <ArrowUpRight className="nav-cta-arrow h-5 w-5" />
+          </a>
         </header>
 
-        <div className="hero-ambient" aria-hidden="true" />
-        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col items-center px-5 pb-0 pt-32 text-center sm:px-8 lg:px-10 lg:pt-40">
-          <p className="marketing-eyebrow">
-            <span /> Cleanliness intelligence for public places
-          </p>
-          <h1 className="hero-title max-w-5xl text-4xl font-normal leading-[0.98] tracking-normal text-slate-950 sm:text-5xl lg:text-[4.05rem]">
-            Turning Cleanliness Concerns Into Intelligent Action.
+        <CloudLayer />
+
+        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col items-center px-5 pb-0 pt-32 text-center sm:px-8 lg:px-10 lg:pt-44">
+          <h1 className="hero-title max-w-4xl text-4xl font-normal leading-[0.98] tracking-normal text-slate-950 sm:text-5xl lg:text-[4.05rem]">
+            A More Connected Campus Starts Here.
           </h1>
           <p className="hero-subtitle mt-5 max-w-3xl text-sm font-medium leading-6 text-slate-700/70 sm:text-base">
-            Discover public places, report cleanliness issues and use AI-powered intelligence to
-            help organisations identify problems, prioritise maintenance and improve hygiene
-            standards.
+            CampusOps AI brings campus services, facilities requests, events, and updates together
+            so students, staff, and operations teams can move work forward.
           </p>
 
           <div className="hero-actions mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#explore-places" className="hero-primary">
+            <a href="#solutions" className="hero-primary">
               <span className="button-label-roller">
                 <span className="button-label-track">
                   <span>Explore CampusOps</span>
@@ -316,9 +264,20 @@ function Landing() {
               </span>
               <ArrowUpRight className="hero-button-icon h-5 w-5" />
             </a>
-            <Link to="/app" className="hero-secondary">
+            <a href="#features" className="hero-secondary">
               <span className="ai-icon-wrap">
-                <Play className="hero-ai-icon h-5 w-5" />
+                <Sparkles className="hero-ai-icon h-6 w-6" />
+              </span>
+              <span className="button-label-roller">
+                <span className="button-label-track">
+                  <span>Explore Features</span>
+                  <span aria-hidden="true">Explore Features</span>
+                </span>
+              </span>
+            </a>
+            <Link to="/app" className="hero-secondary" aria-label="Try Live Demo">
+              <span className="ai-icon-wrap">
+                <Play className="hero-ai-icon h-5 w-5" aria-hidden="true" />
               </span>
               <span className="button-label-roller">
                 <span className="button-label-track">
@@ -330,14 +289,26 @@ function Landing() {
           </div>
 
           <div className="hero-stage hero-showcase relative mt-7 w-full">
-            <HeroFloatCard
-              icon={MapPin}
-              title="Illustrative place profiles"
-              text="Fictional examples · sample information"
-              className="hero-voice-card"
-            />
+            <div className="hero-assistant-card hero-voice-card">
+              <div className="voice-bars" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+              <p className="text-sm font-bold text-slate-950">Campus help, powered by AI</p>
+              <p className="mt-1 text-xs font-medium leading-5 text-slate-500">
+                Ask a question and find the right campus service or next step.
+              </p>
+            </div>
+
             <div className="hero-device">
-              <img src="/anga-phone-hand-blank.png" alt="" className="hero-device-frame" />
+              <img
+                src="/anga-phone-hand-blank.png"
+                alt="CampusOps AI displayed in a phone held by hand"
+                className="hero-device-frame"
+              />
               <span className="hero-device-screen" aria-hidden="true">
                 <span className="hero-phone-status">
                   <span className="hero-phone-time">9:41</span>
@@ -351,114 +322,223 @@ function Landing() {
                 <img src="/demo/campusops-home.svg" alt="" />
               </span>
             </div>
-            <HeroFloatCard
-              icon={ClipboardCheck}
-              title="Connected issue workflow"
-              text="An illustrative view of the product direction"
-              className="hero-rag-card"
-            />
+
+            <div className="hero-assistant-card hero-rag-card">
+              <div className="hero-rag-header">
+                <span className="hero-rag-back">
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                </span>
+                <span>AI Suggestions</span>
+              </div>
+              <div className="hero-rag-thread">
+                <div className="hero-rag-row">
+                  <span className="hero-rag-avatar">
+                    <Bot className="h-3.5 w-3.5" />
+                  </span>
+                  <p>Facilities request received for the North Campus library.</p>
+                </div>
+                <div className="hero-rag-row">
+                  <span className="hero-rag-avatar">
+                    <Bot className="h-3.5 w-3.5" />
+                  </span>
+                  <p>The facilities team has the location and request details.</p>
+                </div>
+                <p className="hero-rag-user">Show me the latest update</p>
+              </div>
+            </div>
           </div>
-          <p className="marketing-preview-note">
-            Illustrative interface preview · records shown in the application are sample information
-          </p>
         </div>
       </section>
 
       <LogoStrip />
 
-      <section id="problem" className="zentivo-section marketing-problem-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeader
-            eyebrow="The challenge"
-            title="Cleanliness concerns deserve a clear path forward."
-            text="When reports, priorities and team updates live in separate places, it can be harder to see what needs attention and what happens next."
-          />
-          <div className="marketing-card-grid marketing-problem-grid">
-            {problemItems.map((item) => (
-              <article className="zentivo-card marketing-info-card" key={item.title}>
-                <span className="feature-icon">
-                  <item.icon className="h-6 w-6" />
-                </span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+      <section id="features" className="zentivo-section">
+        <div className="features-showcase mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="features-showcase-header section-header mx-auto text-center">
+            <h2>One Campus Hub for Everyday Operations</h2>
+            <p>
+              Give students and staff a clearer way to find services, share requests, and follow
+              what is happening across campus.
+            </p>
+          </div>
+
+          <div className="features-showcase-grid mt-8">
+            <div className="features-side-stack">
+              {platformFeatures.slice(0, 2).map((feature) => (
+                <FeatureCard key={feature.title} feature={feature} showcase />
+              ))}
+            </div>
+
+            <div
+              className="features-phone-panel"
+              role="img"
+              aria-label="CampusOps AI assistant displayed inside the mobile app"
+            >
+              <img src="/feature-phone-blank.png" alt="" className="features-phone-cloud-image" />
+              <div className="features-phone-screen">
+                <img
+                  src="/demo/campusops-assistant.svg"
+                  alt=""
+                  className="features-phone-screen-image"
+                />
+              </div>
+            </div>
+
+            <div className="features-side-stack">
+              {platformFeatures.slice(2).map((feature) => (
+                <FeatureCard key={feature.title} feature={feature} showcase />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="solutions" className="zentivo-section">
+        <div className="mx-auto max-w-[72rem] px-5 sm:px-8 lg:px-10">
+          <div className="workflow-timeline-panel">
+            <div className="workflow-timeline-copy">
+              <h2>Move Campus Requests Forward</h2>
+              <p>
+                Connect a request with the right campus team, keep key details together, and make
+                the next step easier to see.
+              </p>
+              <a href="#features" className="hero-primary">
+                Explore Features
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+
+            <div className="workflow-timeline-visual" aria-hidden="true">
+              <svg viewBox="0 0 1240 430" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient
+                    id="workflowWaveGradient"
+                    x1="0"
+                    x2="1"
+                    y1="0"
+                    y2="0"
+                    gradientUnits="objectBoundingBox"
+                  >
+                    <stop offset="0%" stopColor="#2563eb" stopOpacity="0" />
+                    <stop offset="12%" stopColor="#2563eb" stopOpacity="0.16" />
+                    <stop offset="24%" stopColor="#2563eb" stopOpacity="0.62" />
+                    <stop offset="46%" stopColor="#2563eb" stopOpacity="0.98" />
+                    <stop offset="76%" stopColor="#2563eb" stopOpacity="0.82" />
+                    <stop offset="91%" stopColor="#b7ccff" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#b7ccff" stopOpacity="0" />
+                  </linearGradient>
+                  <linearGradient
+                    id="workflowWaveShadowGradient"
+                    x1="0"
+                    x2="1"
+                    y1="0"
+                    y2="0"
+                    gradientUnits="objectBoundingBox"
+                  >
+                    <stop offset="0%" stopColor="#dbe5ff" stopOpacity="0" />
+                    <stop offset="16%" stopColor="#dbe5ff" stopOpacity="0.42" />
+                    <stop offset="52%" stopColor="#b8ccff" stopOpacity="0.52" />
+                    <stop offset="88%" stopColor="#dbe5ff" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#dbe5ff" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  className="workflow-path-shadow"
+                  d="M25 280 C150 350 270 332 372 224 C460 130 560 120 648 178 C725 230 780 230 852 188 C948 132 1006 70 1112 65 C1160 64 1204 82 1224 104"
+                />
+                <path
+                  className="workflow-path"
+                  d="M25 280 C150 350 270 332 372 224 C460 130 560 120 648 178 C725 230 780 230 852 188 C948 132 1006 70 1112 65 C1160 64 1204 82 1224 104"
+                />
+              </svg>
+              <span className="timeline-node timeline-node-one" />
+              <span className="timeline-node timeline-node-two" />
+              <span className="timeline-node timeline-node-three" />
+            </div>
+
+            {steps.map((step) => (
+              <article
+                key={step.number}
+                className={`workflow-timeline-step workflow-timeline-step-${step.number}`}
+              >
+                <span>{step.number}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="how-it-works" className="zentivo-section marketing-workflow-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeader
-            eyebrow="How it works"
-            title="From a public concern to a visible next step."
-            text="The product connects place discovery, issue reporting and maintenance coordination. AI analysis is planned and clearly marked below."
-          />
-          <div className="workflow-timeline-panel marketing-workflow-panel">
-            <div className="marketing-step-grid">
-              {workflowSteps.map((step) => (
-                <article className="workflow-timeline-step marketing-step-card" key={step.number}>
-                  <span>{step.number}</span>
-                  <div>
-                    <small>{step.label}</small>
-                    <h3>{step.title}</h3>
-                    <p>{step.text}</p>
-                  </div>
-                </article>
-              ))}
+      <section id="workspace" className="zentivo-section">
+        <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-10">
+          <div className="workspace-grid">
+            <div className="workspace-copy">
+              <h2>Your Campus Operations Workspace</h2>
+              <p>
+                Bring facilities requests, event details, campus updates, and AI guidance into one
+                simple place for your campus community.
+              </p>
+              <div className="workspace-list">
+                {workspaceItems.map((item, index) => {
+                  const isOpen = openWorkspaceIndex === index;
+                  const descriptionId = `workspace-description-${index}`;
+
+                  return (
+                    <article
+                      key={item.title}
+                      className={`workspace-line ${isOpen ? "is-open" : ""}`}
+                    >
+                      <h3>
+                        <button
+                          type="button"
+                          className="workspace-line-trigger"
+                          aria-expanded={isOpen}
+                          aria-controls={descriptionId}
+                          onClick={() => {
+                            setOpenWorkspaceIndex(index);
+                            window.setTimeout(() => ScrollTrigger.refresh(), 480);
+                          }}
+                        >
+                          {item.title}
+                        </button>
+                      </h3>
+                      <div
+                        id={descriptionId}
+                        className="workspace-line-description"
+                        aria-hidden={!isOpen}
+                      >
+                        <div>
+                          <p>{item.text}</p>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
-            <p className="marketing-disclosure">
-              <CircleDot aria-hidden="true" /> Current workspace actions use illustrative records
-              stored in this browser.
-            </p>
+            <div className="workspace-phone-visual" aria-hidden="true">
+              <img src="/workspace-phone-blank.png" alt="" className="workspace-phone-frame" />
+              <div className="workspace-phone-screen-mask">
+                <img
+                  src="/demo/campusops-workspace.svg"
+                  alt=""
+                  className="workspace-phone-screen-image"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="explore-places" className="zentivo-section marketing-places-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeader
-            eyebrow="Explore places"
-            title="One platform vision for many kinds of public spaces."
-            text="CampusOps AI is being shaped for public facilities across India, from places people visit every day to essential community services."
-          />
-          <div className="marketing-place-showcase">
-            <div className="marketing-place-copy">
-              <span className="marketing-status-pill">
-                <MapPin aria-hidden="true" /> Place discovery in the current demo
-              </span>
-              <h3>Find a place. Understand its cleanliness information.</h3>
-              <p>
-                Explore fictional place profiles, sample ratings, reviews and complaint histories.
-                The information is illustrative and is not verified public feedback.
-              </p>
-              <Link to="/app" className="marketing-text-link">
-                Explore places in the app <ArrowUpRight aria-hidden="true" />
-              </Link>
-              <div
-                className="marketing-city-list"
-                aria-label="Example cities in the sample dataset"
-              >
-                {["Noida", "Delhi", "Mumbai", "Jaipur", "Lucknow", "Bengaluru"].map((city) => (
-                  <span key={city}>{city}</span>
-                ))}
-              </div>
-            </div>
-            <div className="marketing-place-visual">
-              <img src="/feature-phone-cloud.png" alt="" className="marketing-phone-art" />
-              <div className="marketing-place-screen">
-                <img
-                  src="/demo/campusops-home.svg"
-                  alt="Illustrative CampusOps AI place and service interface preview"
-                  loading="lazy"
-                />
-              </div>
-              <span className="marketing-image-caption">
-                Illustrative interface · sample records
-              </span>
-            </div>
+      <section id="categories" className="zentivo-section categories-section">
+        <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-10">
+          <div className="categories-header">
+            <h2>Built for the Everyday Needs of Campus</h2>
           </div>
-          <div className="category-grid marketing-category-grid">
+          <div className="category-grid">
             {categories.map((feature) => (
               <FeatureCard key={feature.title} feature={feature} category />
             ))}
@@ -466,167 +546,111 @@ function Landing() {
         </div>
       </section>
 
-      <section id="ai-intelligence" className="zentivo-section marketing-ai-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="marketing-ai-panel">
-            <div className="marketing-ai-copy">
-              <span className="marketing-status-pill marketing-planned-pill">
-                <Sparkles aria-hidden="true" /> Planned capability · Gemini not connected
-              </span>
-              <h2>AI that helps teams understand the issue sooner.</h2>
-              <p>
-                Gemini-powered analysis is planned for submitted descriptions and photographs. It is
-                intended to suggest useful structure for a human team to review, not to
-                independently verify hygiene or determine an outcome.
-              </p>
-              <ul className="marketing-check-list">
-                {[
-                  "Identify likely issue types",
-                  "Suggest a priority for review",
-                  "Summarise visible observations",
-                  "Recommend possible corrective actions",
-                ].map((item) => (
-                  <li key={item}>
-                    <Check aria-hidden="true" /> {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="marketing-ai-visual">
-              <img src="/workspace-phone-cloud.png" alt="" className="marketing-phone-art" />
-              <div className="marketing-ai-screen">
-                <img
-                  src="/demo/campusops-assistant.svg"
-                  alt="Illustrative concept of an assistant interface; it does not show live Gemini analysis"
-                  loading="lazy"
-                />
+      <section id="impact" className="zentivo-section">
+        <div className="mx-auto max-w-[72rem] px-5 sm:px-8 lg:px-10">
+          <div className="growth-reference">
+            <div className="growth-reference-copy">
+              <div>
+                <h2>Keep Campus Teams in Sync</h2>
+                <p>
+                  Make it easier for students, staff, facilities teams, and campus leaders to find
+                  information and coordinate the work that keeps campus moving.
+                </p>
               </div>
-              <span className="marketing-image-caption">
-                Concept illustration · no live analysis shown
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section id="for-businesses" className="zentivo-section marketing-business-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeader
-            eyebrow="For organisations"
-            title="Give facility teams a shared view of the work."
-            text="The administrator and maintenance workspaces demonstrate complaint review, staff assignments and calculated summaries using local illustrative records."
-          />
-          <div className="marketing-business-grid">
-            <div className="marketing-business-cards">
-              {[
-                {
-                  icon: ClipboardCheck,
-                  title: "Review and prioritise",
-                  text: "Search complaints, filter by status or priority, and keep updates reflected in the current workspace.",
-                },
-                {
-                  icon: Users,
-                  title: "Coordinate maintenance",
-                  text: "Assign or reassign staff and follow linked task status in the maintenance workspace.",
-                },
-                {
-                  icon: BarChart3,
-                  title: "See calculated summaries",
-                  text: "Overview and analytics values are calculated from the current illustrative records.",
-                },
-              ].map((item) => (
-                <article className="zentivo-card marketing-info-card" key={item.title}>
-                  <span className="feature-icon">
-                    <item.icon className="h-6 w-6" />
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
+              <div className="growth-reference-proof">
+                <p>
+                  <span>One connected campus workspace</span> for service requests, event planning,
+                  room needs, and useful updates.
+                </p>
+                <div className="growth-users">
+                  <div className="growth-avatars" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <img
+                        key={index}
+                        src={defaultWorkerProfileImage}
+                        alt=""
+                        style={{ objectPosition: `${45 + index * 4}% center` }}
+                      />
+                    ))}
+                  </div>
+                  <span>Designed for students, staff, and campus teams</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="growth-reference-stats">
+              {impact.map((item) => (
+                <article
+                  key={item.label}
+                  className={`growth-stat-card ${item.wide ? "growth-stat-card-wide" : ""}`}
+                >
+                  <div className="growth-stat-label">
+                    <span>
+                      <item.icon className="h-4 w-4" />
+                    </span>
+                    {item.label}
+                  </div>
+                  <p
+                    className="growth-stat-value"
+                    data-counter-target={Number.parseInt(item.value, 10)}
+                    data-counter-suffix={item.value.replace(/\d/g, "")}
+                    aria-label={item.value}
+                  >
+                    {item.value}
+                  </p>
+                  <p className="growth-stat-text">{item.text}</p>
                 </article>
               ))}
-              <p className="marketing-disclosure">
-                <CircleDot aria-hidden="true" /> Changes persist in this browser only; this is not a
-                shared production database.
-              </p>
             </div>
-            <div className="marketing-business-visual">
-              <img src="/workspace-phone-blank.png" alt="" className="marketing-business-frame" />
-              <div className="marketing-business-screen">
-                <img
-                  src="/demo/campusops-workspace.svg"
-                  alt="Illustrative maintenance coordination interface preview"
-                  loading="lazy"
-                />
-              </div>
-              <span className="marketing-image-caption">
-                Illustrative workspace · no live organisation data
+          </div>
+        </div>
+      </section>
+
+      <section className="zentivo-section reviews-section">
+        <div className="mx-auto max-w-[76rem] px-5 sm:px-8 lg:px-10">
+          <article className="mentor-testimonial">
+            <blockquote aria-label={campusOpsVision}>
+              <span className="mentor-testimonial-animated-copy" aria-hidden="true">
+                {Array.from(campusOpsVision).map((character, index) =>
+                  character === " " ? (
+                    " "
+                  ) : (
+                    <span className="mentor-testimonial-char" key={`${character}-${index}`}>
+                      {character}
+                    </span>
+                  ),
+                )}
               </span>
-            </div>
-          </div>
-        </div>
-      </section>
+            </blockquote>
 
-      <section id="accountability" className="zentivo-section marketing-accountability-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeader
-            eyebrow="Maintenance accountability"
-            title="Keep the original concern connected to its resolution."
-            text="A clear handoff can help people understand what was reported, who is working on it and what evidence was recorded."
-          />
-          <div className="marketing-accountability-flow">
-            {[
-              "Complaint recorded",
-              "Staff assigned",
-              "Work updated",
-              "Evidence noted",
-              "History retained",
-            ].map((step, index) => (
-              <div className="marketing-accountability-step" key={step}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{step}</p>
+            <div className="mentor-testimonial-author">
+              <div className="mentor-testimonial-avatar">
+                <Sparkles className="h-6 w-6" aria-hidden="true" />
               </div>
-            ))}
-          </div>
-          <p className="marketing-accountability-note">
-            <ShieldCheck aria-hidden="true" /> Product principle: resolving a concern should not
-            erase its original history.
-          </p>
-        </div>
-      </section>
+              <div>
+                <p>CampusOps AI</p>
+                <span>Our vision for campus operations</span>
+              </div>
+            </div>
 
-      <section id="about" className="zentivo-section marketing-about-section">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <SectionHeader
-            eyebrow="Why CampusOps AI"
-            title="Visibility, coordination and responsible feedback."
-            text="The platform direction brings people who use public places together with the teams responsible for their upkeep."
-          />
-          <div className="marketing-reasons-grid">
-            {reasons.map((item) => (
-              <article className="zentivo-card marketing-info-card" key={item.label}>
-                <span className="feature-icon">
-                  <item.icon className="h-6 w-6" />
-                </span>
-                <h3>{item.label}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="marketing-rating-principle">
-            <ShieldCheck aria-hidden="true" />
-            <p>
-              <strong>Public feedback integrity is a product principle.</strong> Paid status should
-              never change legitimate public ratings. Production safeguards for public data will
-              need to be implemented with the future backend.
-            </p>
-          </div>
+            <div className="mentor-testimonial-pagination" aria-hidden="true">
+              <span />
+              <span className="is-active" />
+              <span />
+            </div>
+          </article>
         </div>
       </section>
 
       <section id="faq" className="zentivo-section">
         <div className="mx-auto max-w-[62rem] px-5 sm:px-8 lg:px-10">
           <div className="faq-header">
-            <h2>Questions about the current experience?</h2>
-            <p>Here is what the working application includes today and what remains planned.</p>
+            <h2>Everything You Need to Know</h2>
+            <p>
+              Learn how CampusOps AI can help your campus community find services, coordinate work,
+              and stay informed.
+            </p>
           </div>
           <div className="faq-list">
             {faqs.map((faq, index) => (
@@ -660,23 +684,28 @@ function Landing() {
           alt=""
           aria-hidden="true"
         />
-        <div className="final-cta-inner marketing-final-cta-inner">
+        <div className="final-cta-inner">
           <div className="final-cta-copy">
-            <p className="marketing-eyebrow">Make the next step visible</p>
-            <h2>Build Cleaner, More Accountable Public Spaces.</h2>
+            <h2>Ready for a More Connected Campus?</h2>
             <p>
-              Explore how CampusOps AI connects people, planned intelligent issue analysis and
-              maintenance teams.
+              Bring campus services, facilities requests, events, and updates into one clear
+              operations experience with CampusOps AI.
             </p>
           </div>
+
           <div className="final-cta-actions">
-            <a href="#explore-places" className="hero-primary">
-              Explore CampusOps <ArrowUpRight className="hero-button-icon h-5 w-5" />
+            <a href="#solutions" className="hero-primary">
+              Explore the Workflow
+              <ArrowUpRight className="hero-button-icon h-5 w-5" />
             </a>
-            <Link to="/app" className="hero-secondary">
-              <Play className="h-5 w-5" /> Try Live Demo
-            </Link>
+            <a href="#features" className="hero-secondary">
+              <span className="ai-icon-wrap">
+                <Sparkles className="hero-ai-icon h-6 w-6" />
+              </span>
+              Explore Features
+            </a>
           </div>
+
           <div className="final-cta-device" aria-hidden="true">
             <img src="/anga-phone-hand-blank.png" alt="" className="hero-device-frame" />
             <span className="hero-device-screen">
@@ -689,7 +718,7 @@ function Landing() {
                   <BatteryMedium />
                 </span>
               </span>
-              <img src="/demo/campusops-workspace.svg" alt="" className="final-cta-app-screen" />
+              <img src="/demo/campusops-assistant.svg" alt="" className="final-cta-app-screen" />
             </span>
           </div>
         </div>
@@ -699,19 +728,23 @@ function Landing() {
         <div className="footer-inner">
           <div className="footer-top">
             <div className="footer-brand-block">
-              <a href="#home" className="footer-brand" aria-label="CampusOps AI home">
+              <a href="/" className="footer-brand" aria-label="CampusOps AI home">
                 <img src="/playstore.png" alt="" />
                 <span>CampusOps AI</span>
               </a>
-              <p>Cleanliness intelligence and maintenance coordination for public places.</p>
+              <p>
+                A more connected way to find campus services, coordinate operations, and keep your
+                community informed.
+              </p>
             </div>
             <FooterColumn
-              title="Explore"
-              items={["Explore Places", "How It Works", "AI Intelligence"]}
+              title="Product"
+              items={["Features", "Solutions", "Facilities", "Events"]}
             />
-            <FooterColumn title="Platform" items={["For Businesses", "Accountability", "About"]} />
-            <FooterColumn title="Get started" items={["Try Live Demo", "FAQ"]} />
+            <FooterColumn title="Resources" items={["AI Assistant", "Trust", "Safety", "FAQ"]} />
+            <FooterColumn title="Company" items={["About", "Impact", "Contact", "FAQ"]} />
           </div>
+
           <div className="footer-wordmark" aria-hidden="true">
             {["C", "O", "A", "I"].map((letter, index) => (
               <span key={`${letter}-${index}`} className="footer-wordmark-letter">
@@ -719,21 +752,37 @@ function Landing() {
               </span>
             ))}
           </div>
+
           <div className="footer-bottom">
             <p>CampusOps AI</p>
-            <p>Illustrative product experience · local sample records</p>
-            <p>Built for cleaner public spaces</p>
+            <p>Campus operations, connected</p>
+            <p>Built for campus communities</p>
           </div>
         </div>
       </footer>
     </main>
   );
 }
+
+function CloudLayer() {
+  return (
+    <div className="cloud-layer" aria-hidden="true">
+      <img className="hero-bg-image" src={framerHeroAssets.bg} alt="" />
+      <div className="cloud-float-layer">
+        <img className="cloud cloud-one" src={framerHeroAssets.cloudOne} alt="" />
+        <img className="cloud cloud-two" src={framerHeroAssets.cloudTwo} alt="" />
+        <img className="cloud cloud-three" src={framerHeroAssets.cloudRight} alt="" />
+        <img className="cloud cloud-four" src={framerHeroAssets.cloudTwo} alt="" />
+      </div>
+    </div>
+  );
+}
+
 function LogoStrip() {
   return (
     <section className="logo-strip">
       <p className="text-center text-sm font-black text-muted-foreground">
-        One product vision across the places people use every day
+        Campus services and teams, connected in one place
       </p>
       <div className="logo-marquee mt-6">
         <div className="logo-track">
@@ -839,14 +888,17 @@ function FooterColumn({ title, items }: { title: string; items: string[] }) {
 
 function footerHref(item: string) {
   const links: Record<string, string> = {
-    "Explore Places": "#explore-places",
-    "How It Works": "#how-it-works",
-    "AI Intelligence": "#ai-intelligence",
-    "For Businesses": "#for-businesses",
-    Accountability: "#accountability",
-    About: "#about",
-    "Try Live Demo": "/app",
+    Features: "#features",
+    Solutions: "#solutions",
+    Facilities: "#categories",
+    Events: "#categories",
+    "AI Assistant": "#features",
+    Trust: "#features",
+    Safety: "#faq",
     FAQ: "#faq",
+    About: "#impact",
+    Impact: "#impact",
+    Contact: "#faq",
   };
   return links[item] || "#faq";
 }
