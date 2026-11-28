@@ -1,0 +1,254 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Lang = "en" | "hi";
+
+const dict = {
+  en: {
+    languagePrompt: "Select the language you would like to use in Anga.",
+    english: "English",
+    hindi: "हिंदी",
+    onboardingFindWorkTitle: "Find nearby work with ease",
+    onboardingFindWorkDescription:
+      "Discover local daily-wage opportunities and apply directly to jobs that suit your skills.",
+    onboardingGetHiredTitle: "Get hired by people nearby",
+    onboardingGetHiredDescription:
+      "Build trust with a clear profile and connect directly with customers who need your help.",
+    onboardingGrowTitle: "Grow your income with Anga",
+    onboardingGrowDescription:
+      "Receive smarter job suggestions, find more opportunities, and build a steady path to better earnings.",
+    skip: "Skip",
+    next: "Next",
+    getStarted: "Get started",
+    welcome: "Welcome to Anga",
+    chooseLanguage: "Choose your language",
+    createAccount: "Create account",
+    login: "Log in",
+    whoAreYou: "Who are you?",
+    worker: "Worker",
+    workerSub: "I am looking for local work",
+    customer: "Customer",
+    customerSub: "I want to hire trusted workers",
+    findWork: "Find local work near you",
+    whatService: "What work do you need done?",
+    search: "Search jobs",
+    nearby: "Nearby Jobs",
+    myApps: "My Applications",
+    profile: "Profile",
+    home: "Home",
+    jobs: "Jobs",
+    notifications: "Alerts",
+    requests: "My Jobs",
+    assistant: "AI Assistant",
+    apply: "Apply",
+    callCustomer: "Call Customer",
+    saveJob: "Save Job",
+    back: "Back",
+    postJob: "Post Job",
+    cancel: "Cancel",
+    description: "Description",
+    location: "Location",
+    date: "Date",
+    time: "Time",
+    payment: "Payment",
+    serviceType: "Service Type",
+    editProfile: "Edit Profile",
+    uploadDocs: "Upload Documents",
+    logout: "Logout",
+    myRequests: "My Posted Jobs",
+    editRequest: "Edit",
+    cancelRequest: "Cancel",
+    viewApplicants: "View Applicants",
+    name: "Name",
+    skills: "Skills",
+    experience: "Experience",
+    phone: "Mobile Number",
+    address: "Address",
+    rating: "Rating",
+    newRequest: "Post a local job",
+    selectService: "Select service",
+    continue: "Continue",
+    verifyOtp: "Verify OTP",
+    sendOtp: "Send OTP",
+    bookNow: "Start Hiring",
+    book: "Book",
+    noNotifications: "You have no alerts yet",
+    status: "Status",
+    saved: "Saved",
+    greeting: "Namaste",
+    profileSetup: "Profile Setup",
+    workerSetup: "Worker Profile Setup",
+    customerSetup: "Customer Profile Setup",
+    startFindingJobs: "Start finding jobs",
+    startHiring: "Start hiring",
+    expectedWage: "Expected daily wage",
+    availableToday: "Available today",
+    preferredDistance: "Preferred work distance",
+    uploadPhoto: "Upload photo",
+    optionalDocument: "Optional document",
+    ownerType: "I am a",
+    budget: "Budget",
+    urgency: "Urgency",
+    workersNeeded: "Number of workers",
+    applicants: "Applicants",
+    assign: "Assign",
+    call: "Call",
+    verified: "Verified",
+    documentUploaded: "Document uploaded",
+    reportIssue: "Report issue",
+    sos: "SOS",
+    emergencyContact: "Emergency contact",
+    workerProfile: "Worker Profile",
+    jobDetails: "Job Details",
+    fullDetails: "Full work details",
+    matchingJobs: "Matching jobs",
+    matchingWorkers: "Matching workers",
+    speakOrType: "Type or speak in Hindi or English",
+    parseRequest: "Find matches",
+  },
+  hi: {
+    languagePrompt: "अंगा में इस्तेमाल करने के लिए अपनी भाषा चुनें।",
+    english: "English",
+    hindi: "हिंदी",
+    onboardingFindWorkTitle: "आसानी से पास का काम खोजें",
+    onboardingFindWorkDescription: "अपने कौशल के अनुकूल स्थानीय दिहाड़ी काम खोजें और सीधे आवेदन करें।",
+    onboardingGetHiredTitle: "पास के लोगों से काम पाएं",
+    onboardingGetHiredDescription:
+      "एक स्पष्ट प्रोफ़ाइल से भरोसा बनाएं और उन ग्राहकों से जुड़ें जिन्हें आपकी मदद चाहिए।",
+    onboardingGrowTitle: "अंगा के साथ अपनी आमदनी बढ़ाएं",
+    onboardingGrowDescription:
+      "बेहतर काम के सुझाव पाएं, अधिक अवसर खोजें और अपनी कमाई का स्थिर रास्ता बनाएं।",
+    skip: "छोड़ें",
+    next: "आगे",
+    getStarted: "शुरू करें",
+    welcome: "अंगा में आपका स्वागत है",
+    chooseLanguage: "अपनी भाषा चुनें",
+    createAccount: "खाता बनाएं",
+    login: "लॉग इन",
+    whoAreYou: "आप कौन हैं?",
+    worker: "मजदूर",
+    workerSub: "मैं पास में काम ढूंढ रहा हूं",
+    customer: "ग्राहक",
+    customerSub: "मुझे भरोसेमंद मजदूर चाहिए",
+    findWork: "पास में रोज़गार ढूंढें",
+    whatService: "आपको कौन सा काम करवाना है?",
+    search: "काम खोजें",
+    nearby: "पास के काम",
+    myApps: "मेरे आवेदन",
+    profile: "प्रोफाइल",
+    home: "होम",
+    jobs: "काम",
+    notifications: "सूचनाएं",
+    requests: "मेरे काम",
+    assistant: "AI सहायक",
+    apply: "आवेदन करें",
+    callCustomer: "ग्राहक को कॉल करें",
+    saveJob: "काम सेव करें",
+    back: "वापस",
+    postJob: "काम पोस्ट करें",
+    cancel: "रद्द करें",
+    description: "विवरण",
+    location: "स्थान",
+    date: "तारीख",
+    time: "समय",
+    payment: "भुगतान",
+    serviceType: "काम का प्रकार",
+    editProfile: "प्रोफाइल बदलें",
+    uploadDocs: "दस्तावेज अपलोड करें",
+    logout: "लॉगआउट",
+    myRequests: "मेरे पोस्ट किए काम",
+    editRequest: "बदलें",
+    cancelRequest: "रद्द करें",
+    viewApplicants: "आवेदक देखें",
+    name: "नाम",
+    skills: "कौशल",
+    experience: "अनुभव",
+    phone: "मोबाइल नंबर",
+    address: "पता",
+    rating: "रेटिंग",
+    newRequest: "स्थानीय काम पोस्ट करें",
+    selectService: "सेवा चुनें",
+    continue: "आगे बढ़ें",
+    verifyOtp: "OTP सत्यापित करें",
+    sendOtp: "OTP भेजें",
+    bookNow: "हायरिंग शुरू करें",
+    book: "बुक",
+    noNotifications: "अभी कोई सूचना नहीं है",
+    status: "स्थिति",
+    saved: "सेव हो गया",
+    greeting: "नमस्ते",
+    profileSetup: "प्रोफाइल सेटअप",
+    workerSetup: "मजदूर प्रोफाइल सेटअप",
+    customerSetup: "ग्राहक प्रोफाइल सेटअप",
+    startFindingJobs: "काम ढूंढना शुरू करें",
+    startHiring: "हायरिंग शुरू करें",
+    expectedWage: "अपेक्षित दैनिक मजदूरी",
+    availableToday: "आज उपलब्ध",
+    preferredDistance: "काम की पसंदीदा दूरी",
+    uploadPhoto: "फोटो अपलोड करें",
+    optionalDocument: "वैकल्पिक दस्तावेज",
+    ownerType: "मैं हूं",
+    budget: "बजट",
+    urgency: "जरूरत",
+    workersNeeded: "मजदूरों की संख्या",
+    applicants: "आवेदक",
+    assign: "सौंपें",
+    call: "कॉल",
+    verified: "सत्यापित",
+    documentUploaded: "दस्तावेज अपलोड",
+    reportIssue: "समस्या रिपोर्ट करें",
+    sos: "SOS",
+    emergencyContact: "आपातकालीन संपर्क",
+    workerProfile: "मजदूर प्रोफाइल",
+    jobDetails: "काम की जानकारी",
+    fullDetails: "पूरी जानकारी",
+    matchingJobs: "मिलते-जुलते काम",
+    matchingWorkers: "मिलते-जुलते मजदूर",
+    speakOrType: "हिंदी या English में बोलें या लिखें",
+    parseRequest: "मैच खोजें",
+  },
+} as const;
+
+type Key = keyof typeof dict.en;
+
+const LangCtx = createContext<{
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  hasSelectedLanguage: boolean | null;
+  t: (k: Key) => string;
+}>({
+  lang: "en",
+  setLang: () => {},
+  hasSelectedLanguage: null,
+  t: (k) => k,
+});
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>("en");
+  const [hasSelectedLanguage, setHasSelectedLanguage] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const stored =
+      typeof window !== "undefined" ? (localStorage.getItem("rozgaar.lang") as Lang | null) : null;
+    if (stored === "en" || stored === "hi") setLangState(stored);
+    setHasSelectedLanguage(stored === "en" || stored === "hi");
+  }, []);
+
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    setHasSelectedLanguage(true);
+    if (typeof window !== "undefined") localStorage.setItem("rozgaar.lang", l);
+  };
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "hi" ? "hi" : "en";
+  }, [lang]);
+
+  const t = (k: Key) => dict[lang][k] ?? dict.en[k];
+  return (
+    <LangCtx.Provider value={{ lang, setLang, hasSelectedLanguage, t }}>
+      {children}
+    </LangCtx.Provider>
+  );
+}
+
+export const useT = () => useContext(LangCtx);
