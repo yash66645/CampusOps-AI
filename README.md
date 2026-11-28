@@ -159,7 +159,7 @@ The backend has no test or lint script in the supplied package. Its JavaScript f
 
 ## Team
 
-**Tech Force**
+**Tech Forge**
 
 - Yash
 - Aaditya
@@ -167,4 +167,4 @@ The backend has no test or lint script in the supplied package. Its JavaScript f
 
 ## License
 
-No license was present in the supplied project, and no license type has been selected. Choose a license before presenting this repository as open source.
+MIT License - feel free to use this project for learning or production!
