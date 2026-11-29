@@ -1,21 +1,52 @@
 import { CAMPUS_PLACE_DEMO_DATA } from "@/lib/demoPlaces";
 
 export type ComplaintStatus =
-  "Reported" | "Under Review" | "Assigned" | "In Progress" | "Resolved" | "Closed";
+  | "Submitted"
+  | "Reported"
+  | "Under Review"
+  | "Assigned"
+  | "In Progress"
+  | "Resolved"
+  | "Closed";
 export type Priority = "Low" | "Medium" | "High" | "Urgent";
-export type TaskStatus = Exclude<ComplaintStatus, "Reported" | "Under Review" | "Closed">;
+export type TaskStatus = Exclude<
+  ComplaintStatus,
+  "Submitted" | "Reported" | "Under Review" | "Closed"
+>;
 
 export type AdminComplaint = {
   id: string;
   placeId: string;
   category: string;
   description: string;
+  title?: string;
+  supportingInfo?: string;
   reportedAt: string;
-  priority: Priority;
+  priority: Priority | null;
   status: ComplaintStatus;
   assignedStaffId: string | null;
   resolvedAt: string | null;
   resolutionDetails: string | null;
+  aiAssessment?: ComplaintAiAssessment;
+  priorityOverridden?: boolean;
+};
+
+export type ComplaintAiAssessment = {
+  status: "pending" | "completed" | "failed";
+  recommendedPriority: Exclude<Priority, "Urgent"> | null;
+  confidence: number | null;
+  reason: string | null;
+  suggestedAction: string | null;
+  detectedCategory: string | null;
+  analyzedAt: string | null;
+};
+
+export type ComplaintAiResult = {
+  priority: "HIGH" | "MEDIUM" | "LOW";
+  confidence: number;
+  reason: string;
+  suggestedAction: string;
+  category: string;
 };
 
 export type MaintenanceStaff = {
@@ -36,6 +67,31 @@ export type MaintenanceTask = {
   assignedAt: string;
   dueAt: string;
   evidence: string | null;
+  progressPercent?: number;
+  lastUpdatedAt?: string;
+  activityTimeline?: Array<{ id: string; label: string; date: string }>;
+};
+
+export type SubmittedReview = {
+  id: string;
+  placeId: string;
+  placeName: string;
+  overallRating: number;
+  categoryRatings: Partial<
+    Record<
+      | "Cleanliness"
+      | "Washroom Hygiene"
+      | "Waste Management"
+      | "Maintenance"
+      | "Overall Experience",
+      number
+    >
+  >;
+  text: string;
+  visitDate: string;
+  visitType: "First visit" | "Regular visitor" | "Occasional visitor" | "";
+  submittedAt: string;
+  genuineExperienceConfirmed: true;
 };
 
 export type AdminPlaceRecord = (typeof CAMPUS_PLACE_DEMO_DATA)[number] & {
@@ -48,6 +104,7 @@ export type AdminPlaceRecord = (typeof CAMPUS_PLACE_DEMO_DATA)[number] & {
 export type AdminWorkspaceState = {
   complaints: AdminComplaint[];
   tasks: MaintenanceTask[];
+  reviews: SubmittedReview[];
 };
 
 export const ADMIN_STAFF: MaintenanceStaff[] = [
@@ -95,46 +152,7 @@ export const ADMIN_STAFF: MaintenanceStaff[] = [
   },
 ];
 
-const seededStatuses: ComplaintStatus[] = [
-  "In Progress",
-  "Resolved",
-  "Assigned",
-  "Reported",
-  "Under Review",
-  "Resolved",
-  "Assigned",
-  "In Progress",
-  "Closed",
-  "Reported",
-  "Resolved",
-  "Under Review",
-  "In Progress",
-  "Assigned",
-  "Resolved",
-  "Reported",
-  "Under Review",
-  "Resolved",
-  "Assigned",
-  "In Progress",
-  "Resolved",
-  "Reported",
-  "Assigned",
-  "Under Review",
-  "In Progress",
-  "Resolved",
-  "Reported",
-  "Assigned",
-  "Closed",
-];
-const priorities: Priority[] = ["Urgent", "High", "Medium", "Low", "High", "Medium"];
-
 const placeById = new Map(CAMPUS_PLACE_DEMO_DATA.map((place) => [place.id, place]));
-
-function statusFromPlaceHistory(status: string, fallback: ComplaintStatus): ComplaintStatus {
-  if (status === "Resolved") return "Resolved";
-  if (status === "In progress") return "In Progress";
-  return fallback;
-}
 
 function assignedStatus(status: ComplaintStatus): TaskStatus {
   if (status === "Resolved" || status === "Closed") return "Resolved";
@@ -145,7 +163,9 @@ function assignedStatus(status: ComplaintStatus): TaskStatus {
 function dateDaysAgo(days: number) {
   const date = new Date();
   date.setDate(date.getDate() - days);
-  return date.toISOString().slice(0, 10);
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
 }
 
 function dueDate(daysFromNow: number) {
@@ -154,63 +174,148 @@ function dueDate(daysFromNow: number) {
   return date.toISOString().slice(0, 10);
 }
 
-/** Seeds one complaint per fictional place and creates tasks for cases already in workflow. */
+function progressForTaskStatus(status: TaskStatus) {
+  if (status === "Resolved") return 100;
+  if (status === "In Progress") return 60;
+  return 0;
+}
+
+/** Seeds three fictional complaints and linked tasks for assigned cases. */
 export function createInitialAdminWorkspaceState(): AdminWorkspaceState {
-  const complaints: AdminComplaint[] = [];
-  const tasks: MaintenanceTask[] = [];
+  const complaints: AdminComplaint[] = [
+    {
+      id: "CMP-2026-001",
+      placeId: "civicsquare-washrooms-delhi",
+      category: "Washroom Cleanliness",
+      description: "The washroom needs cleaning and the dustbin is full.",
+      reportedAt: dateDaysAgo(2),
+      priority: "High",
+      status: "In Progress",
+      assignedStaffId: "staff-farah",
+      resolvedAt: null,
+      resolutionDetails: null,
+    },
+    {
+      id: "CMP-2026-002",
+      placeId: "cityview-multiplex-noida",
+      category: "Waste Management",
+      description: "The dustbin near the main entrance is overflowing.",
+      reportedAt: dateDaysAgo(0),
+      priority: "Medium",
+      status: "Submitted",
+      assignedStaffId: null,
+      resolvedAt: null,
+      resolutionDetails: null,
+    },
+    {
+      id: "CMP-2026-003",
+      placeId: "student-common-area",
+      category: "General Cleanliness",
+      description: "Litter has been left in the common seating area.",
+      reportedAt: dateDaysAgo(5),
+      priority: "Low",
+      status: "Resolved",
+      assignedStaffId: "staff-priya",
+      resolvedAt: dateDaysAgo(1),
+      resolutionDetails: "The area was cleaned and the waste was removed.",
+    },
+  ];
 
-  CAMPUS_PLACE_DEMO_DATA.forEach((place, placeIndex) => {
-    const history = place.complaints[0];
-    const status = history
-      ? statusFromPlaceHistory(history.status, seededStatuses[placeIndex % seededStatuses.length])
-      : seededStatuses[placeIndex % seededStatuses.length];
-    const complaintId = `CMP-${String(placeIndex + 1001).padStart(4, "0")}`;
-    const staff = ADMIN_STAFF[placeIndex % ADMIN_STAFF.length];
-    const priority = priorities[placeIndex % priorities.length];
-    const reportedAt = dateDaysAgo(((placeIndex * 3) % 24) + 1);
-    const resolvedAt =
-      status === "Resolved" || status === "Closed"
-        ? dateDaysAgo(Math.max(0, (placeIndex * 3) % 17))
-        : null;
+  const tasks: MaintenanceTask[] = complaints
+    .filter((complaint) => complaint.assignedStaffId)
+    .map((complaint, index) => ({
+      id: `TASK-2026-${String(index + 1).padStart(3, "0")}`,
+      complaintId: complaint.id,
+      assignedStaffId: complaint.assignedStaffId!,
+      description: complaint.description,
+      priority: complaint.priority ?? "Medium",
+      status: assignedStatus(complaint.status),
+      assignedAt: dateDaysAgo(complaint.status === "Resolved" ? 5 : 2),
+      dueAt: dueDate(complaint.status === "Resolved" ? -1 : 1),
+      evidence: complaint.resolutionDetails,
+      progressPercent: progressForTaskStatus(assignedStatus(complaint.status)),
+      lastUpdatedAt:
+        complaint.status === "Resolved" ? (complaint.resolvedAt ?? dateDaysAgo(0)) : dateDaysAgo(0),
+      activityTimeline: [
+        {
+          id: `created-${complaint.id}`,
+          label: "Maintenance activity created",
+          date: complaint.reportedAt,
+        },
+        {
+          id: `assigned-${complaint.id}`,
+          label: "Team assigned",
+          date: dateDaysAgo(complaint.status === "Resolved" ? 5 : 2),
+        },
+        { id: `started-${complaint.id}`, label: "Work started", date: dateDaysAgo(2) },
+        complaint.status === "Resolved"
+          ? {
+              id: `completed-${complaint.id}`,
+              label: "Work completed",
+              date: complaint.resolvedAt ?? dateDaysAgo(0),
+            }
+          : {
+              id: `progress-${complaint.id}`,
+              label: "Progress updated to 60%",
+              date: dateDaysAgo(0),
+            },
+      ],
+    }));
 
-    complaints.push({
-      id: complaintId,
-      placeId: place.id,
-      category: place.category,
-      description: history?.issue ?? "A cleanliness concern was noted at this location.",
-      reportedAt,
-      priority,
-      status,
-      assignedStaffId: status === "Reported" || status === "Under Review" ? null : staff.id,
-      resolvedAt,
-      resolutionDetails: resolvedAt ? "Area inspected and corrective cleaning recorded." : null,
-    });
-
-    if (status !== "Reported" && status !== "Under Review") {
-      tasks.push({
-        id: `TASK-${String(placeIndex + 2001).padStart(4, "0")}`,
-        complaintId,
-        assignedStaffId: staff.id,
-        description: history?.issue ?? "Inspect and address the reported cleanliness concern.",
-        priority,
-        status: assignedStatus(status),
-        assignedAt: dateDaysAgo(((placeIndex * 2) % 15) + 1),
-        dueAt: dueDate((placeIndex % 5) - 1),
-        evidence: resolvedAt ? "Completion noted in the illustrative task record." : null,
-      });
-    }
-  });
-
-  return { complaints, tasks };
+  return { complaints, tasks, reviews: [] };
 }
 
 export function loadAdminWorkspaceState(): AdminWorkspaceState {
   if (typeof window === "undefined") return createInitialAdminWorkspaceState();
   try {
-    const saved = window.localStorage.getItem("campusops.adminWorkspace.v1");
+    const currentVersion = window.localStorage.getItem("campusops.adminWorkspace.v2");
+    const saved = currentVersion ?? window.localStorage.getItem("campusops.adminWorkspace.v1");
     if (!saved) return createInitialAdminWorkspaceState();
     const parsed = JSON.parse(saved) as AdminWorkspaceState;
-    if (Array.isArray(parsed.complaints) && Array.isArray(parsed.tasks)) return parsed;
+    if (Array.isArray(parsed.complaints) && Array.isArray(parsed.tasks)) {
+      const initial = createInitialAdminWorkspaceState();
+      const legacySeedIds = new Set(
+        Array.from({ length: 29 }, (_, index) => `CMP-${String(index + 1001).padStart(4, "0")}`),
+      );
+      const initialIds = new Set(initial.complaints.map((item) => item.id));
+      const preservedComplaints = parsed.complaints.filter(
+        (item) => !legacySeedIds.has(item.id) && !initialIds.has(item.id),
+      );
+      const retainedComplaints = [...initial.complaints, ...preservedComplaints];
+      const retainedIds = new Set(retainedComplaints.map((item) => item.id));
+      const retainedTasks = parsed.tasks.filter(
+        (task) => !legacySeedIds.has(task.complaintId) && retainedIds.has(task.complaintId),
+      );
+      const initialTaskIds = new Set(initial.tasks.map((task) => task.id));
+      if (currentVersion) {
+        const currentSeedIds = new Set(initial.complaints.map((item) => item.id));
+        const savedSeedComplaints = parsed.complaints.filter((item) => currentSeedIds.has(item.id));
+        const savedSeedTasks = retainedTasks.filter((task) => currentSeedIds.has(task.complaintId));
+        const mergedComplaints = [
+          ...initial.complaints.filter(
+            (item) => !savedSeedComplaints.some((savedItem) => savedItem.id === item.id),
+          ),
+          ...preservedComplaints,
+          ...savedSeedComplaints,
+        ];
+        const mergedIds = new Set(mergedComplaints.map((item) => item.id));
+        return {
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
+          complaints: mergedComplaints,
+          tasks: [
+            ...initial.tasks.filter(
+              (task) => !savedSeedTasks.some((savedTask) => savedTask.id === task.id),
+            ),
+            ...retainedTasks.filter((task) => mergedIds.has(task.complaintId)),
+          ],
+        };
+      }
+      return {
+        reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
+        complaints: retainedComplaints,
+        tasks: [...initial.tasks, ...retainedTasks.filter((task) => !initialTaskIds.has(task.id))],
+      };
+    }
   } catch {
     // Invalid or unavailable local storage falls back to the structured seed records.
   }
@@ -220,10 +325,104 @@ export function loadAdminWorkspaceState(): AdminWorkspaceState {
 export function saveAdminWorkspaceState(state: AdminWorkspaceState) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem("campusops.adminWorkspace.v1", JSON.stringify(state));
+    window.localStorage.setItem("campusops.adminWorkspace.v2", JSON.stringify(state));
   } catch {
     // The current session continues to work when browser storage is unavailable.
   }
+}
+
+export function createComplaintId(complaints: AdminComplaint[]) {
+  const nextSequence =
+    complaints.reduce((max, complaint) => {
+      const match = complaint.id.match(/^CMP-2026-(\d+)$/);
+      return Math.max(max, match ? Number(match[1]) : 0);
+    }, 0) + 1;
+  return `CMP-2026-${String(nextSequence).padStart(3, "0")}`;
+}
+
+export function createSubmittedComplaint(
+  state: AdminWorkspaceState,
+  input: Pick<AdminComplaint, "placeId" | "category" | "description"> &
+    Partial<Pick<AdminComplaint, "title" | "supportingInfo">>,
+): AdminWorkspaceState {
+  const complaint: AdminComplaint = {
+    ...input,
+    id: createComplaintId(state.complaints),
+    reportedAt: dateDaysAgo(0),
+    priority: null,
+    status: "Submitted",
+    assignedStaffId: null,
+    resolvedAt: null,
+    resolutionDetails: null,
+    aiAssessment: {
+      status: "pending",
+      recommendedPriority: null,
+      confidence: null,
+      reason: null,
+      suggestedAction: null,
+      detectedCategory: null,
+      analyzedAt: null,
+    },
+  };
+  return { ...state, complaints: [complaint, ...state.complaints] };
+}
+
+export function updateComplaintAiAssessment(
+  state: AdminWorkspaceState,
+  complaintId: string,
+  result: ComplaintAiResult | null,
+  status: "pending" | "failed" = "failed",
+): AdminWorkspaceState {
+  const complaints = state.complaints.map((complaint) => {
+    if (complaint.id !== complaintId) return complaint;
+    if (!result) {
+      return {
+        ...complaint,
+        aiAssessment: {
+          ...(complaint.aiAssessment ?? {
+            recommendedPriority: null,
+            confidence: null,
+            reason: null,
+            suggestedAction: null,
+            detectedCategory: null,
+            analyzedAt: null,
+          }),
+          status,
+        },
+      };
+    }
+    const priority = result.priority[0] + result.priority.slice(1).toLowerCase();
+    return {
+      ...complaint,
+      priority: complaint.priorityOverridden
+        ? complaint.priority
+        : (priority as Exclude<Priority, "Urgent">),
+      aiAssessment: {
+        status: "completed" as const,
+        recommendedPriority: priority as Exclude<Priority, "Urgent">,
+        confidence: result.confidence,
+        reason: result.reason,
+        suggestedAction: result.suggestedAction,
+        detectedCategory: result.category,
+        analyzedAt: new Date().toISOString(),
+      },
+    };
+  });
+  return { ...state, complaints };
+}
+
+export function markComplaintAiAnalysisPending(
+  state: AdminWorkspaceState,
+  complaintId: string,
+): AdminWorkspaceState {
+  return {
+    ...state,
+    complaints: state.complaints.map((complaint) =>
+      complaint.id === complaintId && complaint.aiAssessment
+        ? { ...complaint, aiAssessment: { ...complaint.aiAssessment, status: "pending" } }
+        : complaint,
+    ),
+  };
 }
 
 export function getPlace(placeId: string) {
@@ -282,6 +481,11 @@ export function calculateAvailableStaff(tasks: MaintenanceTask[]) {
 }
 
 export function createNextTaskId(tasks: MaintenanceTask[]) {
+  const currentSeries = tasks.reduce((max, task) => {
+    const number = Number(task.id.match(/^TASK-2026-(\d+)$/)?.[1] ?? 0);
+    return Math.max(max, number);
+  }, 0);
+  if (currentSeries) return `TASK-2026-${String(currentSeries + 1).padStart(3, "0")}`;
   const greatest = tasks.reduce((max, task) => {
     const number = Number(task.id.match(/(\d+)$/)?.[1] ?? 0);
     return Math.max(max, number);
@@ -298,14 +502,14 @@ export function updateComplaintAndLinkedTask(
     if (complaint.id !== complaintId) return complaint;
     const requestedStatus = changes.status ?? complaint.status;
     const status =
-      changes.assignedStaffId &&
-      (requestedStatus === "Reported" || requestedStatus === "Under Review")
+      changes.assignedStaffId && ["Submitted", "Reported", "Under Review"].includes(requestedStatus)
         ? "Assigned"
         : requestedStatus;
     const resolved = status === "Resolved" || status === "Closed";
     return {
       ...complaint,
       ...changes,
+      priorityOverridden: changes.priority !== undefined ? true : complaint.priorityOverridden,
       status,
       resolvedAt: resolved ? (complaint.resolvedAt ?? new Date().toISOString().slice(0, 10)) : null,
       resolutionDetails: resolved
@@ -322,18 +526,48 @@ export function updateComplaintAndLinkedTask(
       const status: TaskStatus =
         complaint.status === "Closed"
           ? "Resolved"
-          : complaint.status === "Reported" || complaint.status === "Under Review"
+          : complaint.status === "Submitted" ||
+              complaint.status === "Reported" ||
+              complaint.status === "Under Review"
             ? task.status
             : complaint.status;
       return {
         ...task,
         assignedStaffId: complaint.assignedStaffId ?? task.assignedStaffId,
-        priority: complaint.priority,
+        priority: complaint.priority ?? task.priority,
         status,
+        progressPercent: progressForTaskStatus(status),
+        lastUpdatedAt: dateDaysAgo(0),
+        activityTimeline: [
+          ...(task.activityTimeline ?? []),
+          ...(changes.assignedStaffId && changes.assignedStaffId !== task.assignedStaffId
+            ? [
+                {
+                  id: `reassigned-${Date.now()}`,
+                  label: "Team assignment updated",
+                  date: dateDaysAgo(0),
+                },
+              ]
+            : []),
+          ...(changes.status && changes.status !== task.status
+            ? [
+                {
+                  id: `status-${Date.now()}`,
+                  label:
+                    changes.status === "Resolved"
+                      ? "Work completed"
+                      : changes.status === "In Progress"
+                        ? "Work started"
+                        : "Task status updated",
+                  date: dateDaysAgo(0),
+                },
+              ]
+            : []),
+        ],
       };
     })
     .filter((task): task is MaintenanceTask => task !== null);
-  return { complaints, tasks };
+  return { ...state, complaints, tasks };
 }
 
 export function updateTaskAndLinkedComplaint(
@@ -341,7 +575,30 @@ export function updateTaskAndLinkedComplaint(
   taskId: string,
   changes: Partial<Pick<MaintenanceTask, "status" | "evidence">>,
 ): AdminWorkspaceState {
-  const tasks = state.tasks.map((task) => (task.id === taskId ? { ...task, ...changes } : task));
+  const tasks = state.tasks.map((task) => {
+    if (task.id !== taskId) return task;
+    const updated = { ...task, ...changes };
+    const status = changes.status ?? task.status;
+    const eventLabel =
+      changes.status && changes.status !== task.status
+        ? status === "Resolved"
+          ? "Work completed"
+          : status === "In Progress"
+            ? "Work started"
+            : "Task scheduled"
+        : null;
+    return {
+      ...updated,
+      progressPercent: progressForTaskStatus(status),
+      lastUpdatedAt: dateDaysAgo(0),
+      activityTimeline: eventLabel
+        ? [
+            ...(task.activityTimeline ?? []),
+            { id: `task-event-${Date.now()}`, label: eventLabel, date: dateDaysAgo(0) },
+          ]
+        : task.activityTimeline,
+    };
+  });
   const updatedTask = tasks.find((task) => task.id === taskId);
   if (!updatedTask) return state;
   const complaints = state.complaints.map((complaint) => {
@@ -358,7 +615,7 @@ export function updateTaskAndLinkedComplaint(
         : null,
     };
   });
-  return { complaints, tasks };
+  return { ...state, complaints, tasks };
 }
 
 export function addTaskForComplaint(
@@ -371,13 +628,30 @@ export function addTaskForComplaint(
     complaintId: complaint.id,
     assignedStaffId: complaint.assignedStaffId,
     description: complaint.description,
-    priority: complaint.priority,
+    priority: complaint.priority ?? "Medium",
     status: "Assigned",
     assignedAt: new Date().toISOString().slice(0, 10),
     dueAt: dueDate(2),
     evidence: null,
+    progressPercent: 0,
+    lastUpdatedAt: dateDaysAgo(0),
+    activityTimeline: [
+      {
+        id: `created-${complaint.id}`,
+        label: "Maintenance activity created",
+        date: complaint.reportedAt,
+      },
+      { id: `assigned-${complaint.id}`, label: "Team assigned", date: dateDaysAgo(0) },
+    ],
   };
-  return { complaints: state.complaints, tasks: [...state.tasks, task] };
+  return { ...state, tasks: [...state.tasks, task] };
+}
+
+export function addSubmittedReview(
+  state: AdminWorkspaceState,
+  review: SubmittedReview,
+): AdminWorkspaceState {
+  return { ...state, reviews: [review, ...state.reviews] };
 }
 
 export const ADMIN_PLACE_RECORDS: AdminPlaceRecord[] = CAMPUS_PLACE_DEMO_DATA.map(

@@ -9,53 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AppRouteImport } from './routes/app'
-import { Route as AssistantRouteImport } from './routes/assistant'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as RoleSelectionRouteImport } from './routes/role-selection'
 import { Route as SignupRouteImport } from './routes/signup'
-import { Route as AuthLoginRouteImport } from './routes/auth.login'
-import { Route as AuthOtpRouteImport } from './routes/auth.otp'
-import { Route as AuthPhoneRouteImport } from './routes/auth.phone'
-import { Route as AuthSignupRouteImport } from './routes/auth.signup'
-import { Route as CustomerIndexRouteImport } from './routes/customer.index'
-import { Route as CustomerMyRequestsRouteImport } from './routes/customer.my-requests'
-import { Route as CustomerNotificationsRouteImport } from './routes/customer.notifications'
-import { Route as CustomerProfileRouteImport } from './routes/customer.profile'
-import { Route as CustomerRequestRouteImport } from './routes/customer.request'
-import { Route as CustomerSavedRouteImport } from './routes/customer.saved'
-import { Route as CustomerSetupRouteImport } from './routes/customer.setup'
-import { Route as SettingsPreferencesRouteImport } from './routes/settings.preferences'
+import { Route as RoleSelectionRouteImport } from './routes/role-selection'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkerIndexRouteImport } from './routes/worker.index'
-import { Route as WorkerApplicationsRouteImport } from './routes/worker.applications'
-import { Route as WorkerNotificationsRouteImport } from './routes/worker.notifications'
-import { Route as WorkerProfileRouteImport } from './routes/worker.profile'
-import { Route as WorkerSavedRouteImport } from './routes/worker.saved'
+import { Route as CustomerIndexRouteImport } from './routes/customer.index'
 import { Route as WorkerSetupRouteImport } from './routes/worker.setup'
-import { Route as CustomerApplicantsIdRouteImport } from './routes/customer.applicants.$id'
-import { Route as CustomerServiceSlugRouteImport } from './routes/customer.service.$slug'
-import { Route as CustomerWorkerIdRouteImport } from './routes/customer.worker.$id'
+import { Route as WorkerSavedRouteImport } from './routes/worker.saved'
+import { Route as WorkerProfileRouteImport } from './routes/worker.profile'
+import { Route as WorkerNotificationsRouteImport } from './routes/worker.notifications'
+import { Route as WorkerApplicationsRouteImport } from './routes/worker.applications'
+import { Route as SettingsPreferencesRouteImport } from './routes/settings.preferences'
+import { Route as CustomerSetupRouteImport } from './routes/customer.setup'
+import { Route as CustomerSavedRouteImport } from './routes/customer.saved'
+import { Route as CustomerRequestRouteImport } from './routes/customer.request'
+import { Route as CustomerProfileRouteImport } from './routes/customer.profile'
+import { Route as CustomerNotificationsRouteImport } from './routes/customer.notifications'
+import { Route as CustomerMyRequestsRouteImport } from './routes/customer.my-requests'
+import { Route as AuthSignupRouteImport } from './routes/auth.signup'
+import { Route as AuthPhoneRouteImport } from './routes/auth.phone'
+import { Route as AuthOtpRouteImport } from './routes/auth.otp'
+import { Route as AuthLoginRouteImport } from './routes/auth.login'
 import { Route as WorkerJobIdRouteImport } from './routes/worker.job.$id'
+import { Route as CustomerWorkerIdRouteImport } from './routes/customer.worker.$id'
+import { Route as CustomerServiceSlugRouteImport } from './routes/customer.service.$slug'
+import { Route as CustomerApplicantsIdRouteImport } from './routes/customer.applicants.$id'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppRoute = AppRouteImport.update({
-  id: '/app',
-  path: '/app',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AssistantRoute = AssistantRouteImport.update({
-  id: '/assistant',
-  path: '/assistant',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoleSelectionRoute = RoleSelectionRouteImport.update({
@@ -63,69 +48,24 @@ const RoleSelectionRoute = RoleSelectionRouteImport.update({
   path: '/role-selection',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthLoginRoute = AuthLoginRouteImport.update({
-  id: '/auth/login',
-  path: '/auth/login',
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthOtpRoute = AuthOtpRouteImport.update({
-  id: '/auth/otp',
-  path: '/auth/otp',
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthPhoneRoute = AuthPhoneRouteImport.update({
-  id: '/auth/phone',
-  path: '/auth/phone',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthSignupRoute = AuthSignupRouteImport.update({
-  id: '/auth/signup',
-  path: '/auth/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomerIndexRoute = CustomerIndexRouteImport.update({
-  id: '/customer/',
-  path: '/customer/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomerMyRequestsRoute = CustomerMyRequestsRouteImport.update({
-  id: '/customer/my-requests',
-  path: '/customer/my-requests',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomerNotificationsRoute = CustomerNotificationsRouteImport.update({
-  id: '/customer/notifications',
-  path: '/customer/notifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomerProfileRoute = CustomerProfileRouteImport.update({
-  id: '/customer/profile',
-  path: '/customer/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomerRequestRoute = CustomerRequestRouteImport.update({
-  id: '/customer/request',
-  path: '/customer/request',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomerSavedRoute = CustomerSavedRouteImport.update({
-  id: '/customer/saved',
-  path: '/customer/saved',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CustomerSetupRoute = CustomerSetupRouteImport.update({
-  id: '/customer/setup',
-  path: '/customer/setup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsPreferencesRoute = SettingsPreferencesRouteImport.update({
-  id: '/settings/preferences',
-  path: '/settings/preferences',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkerIndexRoute = WorkerIndexRouteImport.update({
@@ -133,24 +73,9 @@ const WorkerIndexRoute = WorkerIndexRouteImport.update({
   path: '/worker/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerApplicationsRoute = WorkerApplicationsRouteImport.update({
-  id: '/worker/applications',
-  path: '/worker/applications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkerNotificationsRoute = WorkerNotificationsRouteImport.update({
-  id: '/worker/notifications',
-  path: '/worker/notifications',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkerProfileRoute = WorkerProfileRouteImport.update({
-  id: '/worker/profile',
-  path: '/worker/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkerSavedRoute = WorkerSavedRouteImport.update({
-  id: '/worker/saved',
-  path: '/worker/saved',
+const CustomerIndexRoute = CustomerIndexRouteImport.update({
+  id: '/customer/',
+  path: '/customer/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkerSetupRoute = WorkerSetupRouteImport.update({
@@ -158,14 +83,84 @@ const WorkerSetupRoute = WorkerSetupRouteImport.update({
   path: '/worker/setup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CustomerApplicantsIdRoute = CustomerApplicantsIdRouteImport.update({
-  id: '/customer/applicants/$id',
-  path: '/customer/applicants/$id',
+const WorkerSavedRoute = WorkerSavedRouteImport.update({
+  id: '/worker/saved',
+  path: '/worker/saved',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CustomerServiceSlugRoute = CustomerServiceSlugRouteImport.update({
-  id: '/customer/service/$slug',
-  path: '/customer/service/$slug',
+const WorkerProfileRoute = WorkerProfileRouteImport.update({
+  id: '/worker/profile',
+  path: '/worker/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerNotificationsRoute = WorkerNotificationsRouteImport.update({
+  id: '/worker/notifications',
+  path: '/worker/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerApplicationsRoute = WorkerApplicationsRouteImport.update({
+  id: '/worker/applications',
+  path: '/worker/applications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsPreferencesRoute = SettingsPreferencesRouteImport.update({
+  id: '/settings/preferences',
+  path: '/settings/preferences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerSetupRoute = CustomerSetupRouteImport.update({
+  id: '/customer/setup',
+  path: '/customer/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerSavedRoute = CustomerSavedRouteImport.update({
+  id: '/customer/saved',
+  path: '/customer/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerRequestRoute = CustomerRequestRouteImport.update({
+  id: '/customer/request',
+  path: '/customer/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerProfileRoute = CustomerProfileRouteImport.update({
+  id: '/customer/profile',
+  path: '/customer/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerNotificationsRoute = CustomerNotificationsRouteImport.update({
+  id: '/customer/notifications',
+  path: '/customer/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerMyRequestsRoute = CustomerMyRequestsRouteImport.update({
+  id: '/customer/my-requests',
+  path: '/customer/my-requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSignupRoute = AuthSignupRouteImport.update({
+  id: '/auth/signup',
+  path: '/auth/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthPhoneRoute = AuthPhoneRouteImport.update({
+  id: '/auth/phone',
+  path: '/auth/phone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthOtpRoute = AuthOtpRouteImport.update({
+  id: '/auth/otp',
+  path: '/auth/otp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/auth/login',
+  path: '/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkerJobIdRoute = WorkerJobIdRouteImport.update({
+  id: '/worker/job/$id',
+  path: '/worker/job/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CustomerWorkerIdRoute = CustomerWorkerIdRouteImport.update({
@@ -173,9 +168,14 @@ const CustomerWorkerIdRoute = CustomerWorkerIdRouteImport.update({
   path: '/customer/worker/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkerJobIdRoute = WorkerJobIdRouteImport.update({
-  id: '/worker/job/$id',
-  path: '/worker/job/$id',
+const CustomerServiceSlugRoute = CustomerServiceSlugRouteImport.update({
+  id: '/customer/service/$slug',
+  path: '/customer/service/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerApplicantsIdRoute = CustomerApplicantsIdRouteImport.update({
+  id: '/customer/applicants/$id',
+  path: '/customer/applicants/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -396,32 +396,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app': {
-      id: '/app'
-      path: '/app'
-      fullPath: '/app'
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/assistant': {
-      id: '/assistant'
-      path: '/assistant'
-      fullPath: '/assistant'
-      preLoaderRoute: typeof AssistantRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/role-selection': {
@@ -431,95 +410,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoleSelectionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/login': {
-      id: '/auth/login'
-      path: '/auth/login'
-      fullPath: '/auth/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/otp': {
-      id: '/auth/otp'
-      path: '/auth/otp'
-      fullPath: '/auth/otp'
-      preLoaderRoute: typeof AuthOtpRouteImport
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/phone': {
-      id: '/auth/phone'
-      path: '/auth/phone'
-      fullPath: '/auth/phone'
-      preLoaderRoute: typeof AuthPhoneRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/signup': {
-      id: '/auth/signup'
-      path: '/auth/signup'
-      fullPath: '/auth/signup'
-      preLoaderRoute: typeof AuthSignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/customer/': {
-      id: '/customer/'
-      path: '/customer'
-      fullPath: '/customer/'
-      preLoaderRoute: typeof CustomerIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/customer/my-requests': {
-      id: '/customer/my-requests'
-      path: '/customer/my-requests'
-      fullPath: '/customer/my-requests'
-      preLoaderRoute: typeof CustomerMyRequestsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/customer/notifications': {
-      id: '/customer/notifications'
-      path: '/customer/notifications'
-      fullPath: '/customer/notifications'
-      preLoaderRoute: typeof CustomerNotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/customer/profile': {
-      id: '/customer/profile'
-      path: '/customer/profile'
-      fullPath: '/customer/profile'
-      preLoaderRoute: typeof CustomerProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/customer/request': {
-      id: '/customer/request'
-      path: '/customer/request'
-      fullPath: '/customer/request'
-      preLoaderRoute: typeof CustomerRequestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/customer/saved': {
-      id: '/customer/saved'
-      path: '/customer/saved'
-      fullPath: '/customer/saved'
-      preLoaderRoute: typeof CustomerSavedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/customer/setup': {
-      id: '/customer/setup'
-      path: '/customer/setup'
-      fullPath: '/customer/setup'
-      preLoaderRoute: typeof CustomerSetupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings/preferences': {
-      id: '/settings/preferences'
-      path: '/settings/preferences'
-      fullPath: '/settings/preferences'
-      preLoaderRoute: typeof SettingsPreferencesRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/worker/': {
@@ -529,32 +445,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkerIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker/applications': {
-      id: '/worker/applications'
-      path: '/worker/applications'
-      fullPath: '/worker/applications'
-      preLoaderRoute: typeof WorkerApplicationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/worker/notifications': {
-      id: '/worker/notifications'
-      path: '/worker/notifications'
-      fullPath: '/worker/notifications'
-      preLoaderRoute: typeof WorkerNotificationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/worker/profile': {
-      id: '/worker/profile'
-      path: '/worker/profile'
-      fullPath: '/worker/profile'
-      preLoaderRoute: typeof WorkerProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/worker/saved': {
-      id: '/worker/saved'
-      path: '/worker/saved'
-      fullPath: '/worker/saved'
-      preLoaderRoute: typeof WorkerSavedRouteImport
+    '/customer/': {
+      id: '/customer/'
+      path: '/customer'
+      fullPath: '/customer/'
+      preLoaderRoute: typeof CustomerIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/worker/setup': {
@@ -564,18 +459,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkerSetupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/customer/applicants/$id': {
-      id: '/customer/applicants/$id'
-      path: '/customer/applicants/$id'
-      fullPath: '/customer/applicants/$id'
-      preLoaderRoute: typeof CustomerApplicantsIdRouteImport
+    '/worker/saved': {
+      id: '/worker/saved'
+      path: '/worker/saved'
+      fullPath: '/worker/saved'
+      preLoaderRoute: typeof WorkerSavedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/customer/service/$slug': {
-      id: '/customer/service/$slug'
-      path: '/customer/service/$slug'
-      fullPath: '/customer/service/$slug'
-      preLoaderRoute: typeof CustomerServiceSlugRouteImport
+    '/worker/profile': {
+      id: '/worker/profile'
+      path: '/worker/profile'
+      fullPath: '/worker/profile'
+      preLoaderRoute: typeof WorkerProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/notifications': {
+      id: '/worker/notifications'
+      path: '/worker/notifications'
+      fullPath: '/worker/notifications'
+      preLoaderRoute: typeof WorkerNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/applications': {
+      id: '/worker/applications'
+      path: '/worker/applications'
+      fullPath: '/worker/applications'
+      preLoaderRoute: typeof WorkerApplicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings/preferences': {
+      id: '/settings/preferences'
+      path: '/settings/preferences'
+      fullPath: '/settings/preferences'
+      preLoaderRoute: typeof SettingsPreferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/setup': {
+      id: '/customer/setup'
+      path: '/customer/setup'
+      fullPath: '/customer/setup'
+      preLoaderRoute: typeof CustomerSetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/saved': {
+      id: '/customer/saved'
+      path: '/customer/saved'
+      fullPath: '/customer/saved'
+      preLoaderRoute: typeof CustomerSavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/request': {
+      id: '/customer/request'
+      path: '/customer/request'
+      fullPath: '/customer/request'
+      preLoaderRoute: typeof CustomerRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/profile': {
+      id: '/customer/profile'
+      path: '/customer/profile'
+      fullPath: '/customer/profile'
+      preLoaderRoute: typeof CustomerProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/notifications': {
+      id: '/customer/notifications'
+      path: '/customer/notifications'
+      fullPath: '/customer/notifications'
+      preLoaderRoute: typeof CustomerNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/my-requests': {
+      id: '/customer/my-requests'
+      path: '/customer/my-requests'
+      fullPath: '/customer/my-requests'
+      preLoaderRoute: typeof CustomerMyRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/signup': {
+      id: '/auth/signup'
+      path: '/auth/signup'
+      fullPath: '/auth/signup'
+      preLoaderRoute: typeof AuthSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/phone': {
+      id: '/auth/phone'
+      path: '/auth/phone'
+      fullPath: '/auth/phone'
+      preLoaderRoute: typeof AuthPhoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/otp': {
+      id: '/auth/otp'
+      path: '/auth/otp'
+      fullPath: '/auth/otp'
+      preLoaderRoute: typeof AuthOtpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/auth/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/worker/job/$id': {
+      id: '/worker/job/$id'
+      path: '/worker/job/$id'
+      fullPath: '/worker/job/$id'
+      preLoaderRoute: typeof WorkerJobIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/customer/worker/$id': {
@@ -585,11 +578,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CustomerWorkerIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/worker/job/$id': {
-      id: '/worker/job/$id'
-      path: '/worker/job/$id'
-      fullPath: '/worker/job/$id'
-      preLoaderRoute: typeof WorkerJobIdRouteImport
+    '/customer/service/$slug': {
+      id: '/customer/service/$slug'
+      path: '/customer/service/$slug'
+      fullPath: '/customer/service/$slug'
+      preLoaderRoute: typeof CustomerServiceSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/applicants/$id': {
+      id: '/customer/applicants/$id'
+      path: '/customer/applicants/$id'
+      fullPath: '/customer/applicants/$id'
+      preLoaderRoute: typeof CustomerApplicantsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

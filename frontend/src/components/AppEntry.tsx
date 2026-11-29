@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CampusPlacesExperience } from "@/components/CampusPlacesExperience";
+import { SubmitReviewExperience } from "@/components/SubmitReviewExperience";
 import {
   AdminWorkspaceExperience,
   type AdminScreenId,
@@ -29,10 +30,15 @@ import {
   type MaintenanceScreenId,
 } from "@/components/MaintenanceStaffExperience";
 import { ReportIssueExperience } from "@/components/ReportIssueExperience";
+import { MyComplaintsExperience } from "@/components/MyComplaintsExperience";
+import { MaintenanceUpdatesExperience } from "@/components/MaintenanceUpdatesExperience";
 import {
+  createSubmittedComplaint,
+  createComplaintId,
   createInitialAdminWorkspaceState,
   loadAdminWorkspaceState,
   saveAdminWorkspaceState,
+  updateComplaintAiAssessment,
   type AdminWorkspaceState,
 } from "@/lib/adminWorkspaceData";
 import {
@@ -133,11 +139,19 @@ const roleExperiences: Record<CampusDemoRole, RoleExperience> = {
         actionLabel: "Report an issue",
       },
       {
+        id: "maintenance-updates",
+        title: "Maintenance Updates",
+        description: "See ongoing cleaning and maintenance activities across public places.",
+        icon: Wrench,
+        placeholder: "View current illustrative cleaning and maintenance activities.",
+        actionLabel: "View updates",
+      },
+      {
         id: "submit-review",
         title: "Submit a Review",
-        description: "Share your experience about a campus place.",
+        description: "Share your experience about a public place.",
         icon: MessageCircle,
-        placeholder: "Public review submission will be added in a later step.",
+        placeholder: "Share your experience about a public place.",
         actionLabel: "Write a review",
       },
       {
@@ -348,11 +362,52 @@ export function AppEntry() {
               >
                 {openEntry?.id === "explore-places" && isStudentWorkspace ? (
                   <CampusPlacesExperience
+                    reviews={adminWorkspaceState.reviews}
+                    onBack={() => setOpenEntry(null)}
+                    onSwitchRole={switchRole}
+                    onWriteReview={() =>
+                      setOpenEntry(
+                        activeExperience.entries.find((entry) => entry.id === "submit-review") ??
+                          null,
+                      )
+                    }
+                  />
+                ) : openEntry?.id === "submit-review" && isStudentWorkspace ? (
+                  <SubmitReviewExperience
+                    state={adminWorkspaceState}
+                    onChange={(update) => setAdminWorkspaceState(update)}
                     onBack={() => setOpenEntry(null)}
                     onSwitchRole={switchRole}
                   />
                 ) : openEntry?.id === "report-problem" && isStudentWorkspace ? (
                   <ReportIssueExperience
+                    onBack={() => setOpenEntry(null)}
+                    onSwitchRole={switchRole}
+                    onSubmit={(input) => {
+                      const id = createComplaintId(adminWorkspaceState.complaints);
+                      setAdminWorkspaceState((state) => createSubmittedComplaint(state, input));
+                      return id;
+                    }}
+                    onAssessment={(id, result, status) =>
+                      setAdminWorkspaceState((state) =>
+                        updateComplaintAiAssessment(
+                          state,
+                          id,
+                          result,
+                          status === "completed" ? undefined : status,
+                        ),
+                      )
+                    }
+                  />
+                ) : openEntry?.id === "my-complaints" && isStudentWorkspace ? (
+                  <MyComplaintsExperience
+                    state={adminWorkspaceState}
+                    onBack={() => setOpenEntry(null)}
+                    onSwitchRole={switchRole}
+                  />
+                ) : openEntry?.id === "maintenance-updates" && isStudentWorkspace ? (
+                  <MaintenanceUpdatesExperience
+                    state={adminWorkspaceState}
                     onBack={() => setOpenEntry(null)}
                     onSwitchRole={switchRole}
                   />

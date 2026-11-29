@@ -13,6 +13,9 @@ const frontendDir = fileURLToPath(new URL(".", import.meta.url));
 export default defineConfig({
   vite: {
     envDir: resolve(frontendDir, ".."),
+    optimizeDeps: {
+      include: ["use-sync-external-store/shim/with-selector"],
+    },
   },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

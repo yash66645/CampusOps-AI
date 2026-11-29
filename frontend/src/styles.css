@@ -782,6 +782,7 @@
 
   .campus-demo-issue-field select,
   .campus-demo-issue-field textarea,
+  .campus-demo-issue-field input:not([type="file"]),
   .campus-demo-issue-field input[type="file"] {
     width: 100%;
     min-width: 0;
@@ -797,6 +798,7 @@
 
   .campus-demo-issue-field select:focus,
   .campus-demo-issue-field textarea:focus,
+  .campus-demo-issue-field input:not([type="file"]):focus,
   .campus-demo-issue-field input[type="file"]:focus-visible {
     border-color: #8db3e8;
     outline: none;
@@ -861,6 +863,33 @@
     font-size: 0.68rem;
   }
 
+  .campus-ai-assessment-panel { display:grid; min-width:0; gap:.58rem; border:1px solid #dfe8f4; border-radius:.92rem; background:#fff; padding:.68rem; box-shadow:0 8px 24px -20px #15294380; }
+  .campus-ai-analysis-loading { display:flex; min-height:4.5rem; align-items:center; justify-content:center; gap:.5rem; color:#385c8e; font-size:.6rem; font-weight:700; }
+  .campus-ai-spinner { width:1rem; height:1rem; animation:campus-ai-spin 1s linear infinite; }
+  @keyframes campus-ai-spin { to { transform:rotate(360deg); } }
+  .campus-ai-assessment-title { display:flex; align-items:center; gap:.45rem; }
+  .campus-ai-assessment-title > span { display:grid; width:1.85rem; height:1.85rem; flex:none; place-items:center; border-radius:.6rem; background:#eff5ff; color:#2865ba; }
+  .campus-ai-assessment-title > span svg { width:.95rem; height:.95rem; }
+  .campus-ai-assessment-title h3 { color:#14243c; font-size:.73rem; font-weight:780; }
+  .campus-ai-assessment-title p { margin-top:.08rem; color:#718096; font-size:.47rem; }
+  .campus-ai-priority-row { display:flex; align-items:center; justify-content:space-between; gap:.35rem; border:1px solid #edf0f4; border-radius:.65rem; background:#fafbfd; padding:.48rem .55rem; color:#475a73; font-size:.55rem; font-weight:700; }
+  .campus-ai-priority-row strong { border-radius:999px; padding:.22rem .48rem; font-size:.52rem; letter-spacing:.04em; }
+  .campus-ai-priority-row strong.is-high { background:#fff0ef; color:#b93631; }
+  .campus-ai-priority-row strong.is-medium { background:#fff5e7; color:#aa6818; }
+  .campus-ai-priority-row strong.is-low { background:#edf8f0; color:#31774b; }
+  .campus-ai-assessment-copy { display:grid; gap:.12rem; border:1px solid #e8edf4; border-radius:.62rem; padding:.46rem .52rem; }
+  .campus-ai-assessment-copy h4 { color:#31445e; font-size:.53rem; font-weight:750; }
+  .campus-ai-assessment-copy p { color:#687990; font-size:.51rem; line-height:1.42; }
+  .campus-ai-confidence { color:#8995a5; font-size:.45rem; text-align:right; }
+  .campus-ai-unavailable { display:grid; gap:.3rem; border:1px solid #f0e3cc; border-radius:.68rem; background:#fffaf1; padding:.55rem; color:#8b601f; }
+  .campus-ai-unavailable p { font-size:.56rem; font-weight:750; }
+  .campus-ai-unavailable span { color:#7c705e; font-size:.49rem; line-height:1.4; }
+  .campus-ai-unavailable button { display:inline-flex; justify-self:start; align-items:center; gap:.25rem; border:1px solid #e9d8b7; border-radius:.48rem; background:#fff; padding:.32rem .46rem; color:#8a5c17; font-size:.49rem; font-weight:750; }
+  .campus-ai-unavailable button svg { width:.7rem; height:.7rem; }
+  .campus-ai-panel-footer { display:flex; align-items:flex-start; gap:.3rem; border-top:1px solid #edf1f6; padding-top:.48rem; color:#718096; font-size:.48rem; line-height:1.35; }
+  .campus-ai-panel-footer svg { width:.75rem; height:.75rem; flex:none; color:#32805c; }
+  @media (prefers-reduced-motion: reduce) { .campus-ai-spinner { animation:none; } }
+
   .campus-admin-page { min-width: 0; padding-bottom: 0.5rem; }
   .campus-admin-actions { margin-bottom: 0.75rem; }
   .campus-admin-heading { display:flex; align-items:center; gap:.58rem; margin-bottom:.8rem; }
@@ -897,6 +926,7 @@
   .campus-admin-priority.is-high { background:#fff4e8; color:#a55a13; }
   .campus-admin-priority.is-urgent { background:#fff0ef; color:#ab3f38; }
   .campus-admin-priority.is-low { background:#f1faf5; color:#28724e; }
+  .campus-admin-priority.is-pending { background:#f3f5f8; color:#718096; }
   .campus-admin-detail { display:grid; gap:.4rem; }
   .campus-admin-info-line { display:grid; gap:.12rem; border:1px solid #e7edf4; border-radius:.68rem; background:#fff; padding:.47rem .53rem; }
   .campus-admin-info-line span { color:#8794a5; font-size:.49rem; }
@@ -916,7 +946,63 @@
   .campus-admin-staff-summary { display:flex; align-items:baseline; gap:.38rem; border:1px solid #e1eaf6; border-radius:.78rem; background:#f7faff; padding:.55rem; color:#718096; font-size:.52rem; }
   .campus-admin-staff-summary strong { color:#1c5eae; font-size:1.1rem; }
   .campus-admin-save { font-size:.62rem; }
+  .campus-my-complaints-disclosure { margin:.45rem 0; color:#8995a5; font-size:.47rem; }
+  .campus-my-complaint-metrics { margin-bottom:.55rem; }
+  .campus-my-complaint-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; margin:.42rem 0; }
+  .campus-my-complaint-filters select { width:100%; min-width:0; }
+  .campus-my-complaint-list { display:grid; gap:.38rem; margin-top:.4rem; }
+  .campus-my-complaint-row { display:grid; width:100%; min-width:0; gap:.24rem; border:1px solid #e4eaf2; border-radius:.8rem; background:#fff; padding:.55rem .58rem; color:#718096; text-align:left; box-shadow:0 5px 14px -12px oklch(.23 .07 245 / .42); }
+  .campus-my-complaint-row:hover { border-color:#b7ccef; background:#fbfdff; }
+  .campus-my-complaint-row:focus-visible { outline:2px solid #4a83d2; outline-offset:2px; }
+  .campus-my-complaint-row-top { display:flex; min-width:0; align-items:center; justify-content:space-between; gap:.35rem; }
+  .campus-my-complaint-row-top strong { color:#1b2b43; font-size:.57rem; }
+  .campus-my-complaint-title { color:#31445e; font-size:.56rem; font-weight:750; }
+  .campus-my-complaint-description { color:#718096; font-size:.52rem; line-height:1.35; }
+  .campus-my-complaint-meta { color:#8794a5; font-size:.47rem; line-height:1.35; }
+  .campus-my-complaint-detail { margin-top:.55rem; }
+  .campus-my-complaint-search-clear { display:grid; flex:none; place-items:center; border:0; background:transparent; color:#718096; }
+  .campus-maintenance-disclosure { margin:.42rem 0; color:#8995a5; font-size:.47rem; }
+  .campus-maintenance-metrics { margin-bottom:.48rem; }
+  .campus-maintenance-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35rem; margin:.42rem 0; }
+  .campus-maintenance-filters select { width:100%; min-width:0; }
+  .campus-maintenance-update-list { display:grid; gap:.42rem; margin-top:.42rem; }
+  .campus-maintenance-card { display:grid; min-width:0; gap:.32rem; border:1px solid #e4eaf2; border-radius:.82rem; background:#fff; padding:.62rem; box-shadow:0 5px 14px -12px oklch(.23 .07 245 / .42); }
+  .campus-maintenance-card-top { display:flex; min-width:0; align-items:center; justify-content:space-between; gap:.35rem; }
+  .campus-maintenance-status { display:inline-flex; max-width:65%; align-items:center; overflow:hidden; border-radius:99px; background:#f1f3f6; padding:.2rem .42rem; color:#617084; font-size:.48rem; font-weight:750; text-overflow:ellipsis; white-space:nowrap; }
+  .campus-maintenance-status.is-scheduled { background:#edf5ff; color:#2865ba; }
+  .campus-maintenance-status.is-under-review { background:#f1f3f6; color:#637184; }
+  .campus-maintenance-status.is-in-progress { background:#fff2e5; color:#a55a13; }
+  .campus-maintenance-status.is-completed { background:#eef9f2; color:#28724e; }
+  .campus-maintenance-category { min-width:0; overflow:hidden; color:#7b899a; font-size:.47rem; text-align:right; text-overflow:ellipsis; white-space:nowrap; }
+  .campus-maintenance-card h3 { color:#1b2b43; font-size:.66rem; font-weight:750; line-height:1.3; }
+  .campus-maintenance-place { display:flex; min-width:0; align-items:center; gap:.25rem; color:#718096; font-size:.51rem; }
+  .campus-maintenance-place svg, .campus-maintenance-updated svg { width:.72rem; height:.72rem; flex:none; color:#6c8bb4; }
+  .campus-maintenance-progress-label { display:flex; justify-content:space-between; gap:.4rem; margin-top:.1rem; color:#7b899a; font-size:.48rem; }
+  .campus-maintenance-progress-label strong { color:#31445e; }
+  .campus-maintenance-progress { height:.34rem; overflow:hidden; border-radius:99px; background:#edf1f6; }
+  .campus-maintenance-progress span { display:block; height:100%; border-radius:inherit; background:#7d8ca0; transition:width .2s ease; }
+  .campus-maintenance-progress span.is-scheduled { background:#4a83d2; }
+  .campus-maintenance-progress span.is-under-review { background:#8995a5; }
+  .campus-maintenance-progress span.is-in-progress { background:#e79a3b; }
+  .campus-maintenance-progress span.is-completed { background:#4a9a68; }
+  .campus-maintenance-assigned, .campus-maintenance-updated { color:#718096; font-size:.49rem; line-height:1.35; }
+  .campus-maintenance-updated { display:flex; align-items:center; gap:.24rem; }
+  .campus-maintenance-view { justify-self:start; border:0; background:transparent; padding:.12rem 0; color:#2865ba; font-size:.52rem; font-weight:750; }
+  .campus-maintenance-view:hover { color:#174f9d; }
+  .campus-maintenance-empty { display:grid; justify-items:start; gap:.35rem; border:1px dashed #dbe4ef; border-radius:.8rem; background:#f9fbfe; padding:.7rem; color:#718096; font-size:.53rem; }
+  .campus-maintenance-empty button { border:0; background:transparent; padding:0; color:#2865ba; font-size:.53rem; font-weight:750; }
+  .campus-maintenance-details { display:grid; gap:.38rem; }
+  .campus-maintenance-timeline { margin-top:.25rem; border:1px solid #e5ebf3; border-radius:.8rem; background:#fff; padding:.58rem; }
+  .campus-maintenance-timeline h3 { margin-bottom:.4rem; color:#1b2b43; font-size:.63rem; font-weight:750; }
+  .campus-maintenance-event { position:relative; display:grid; grid-template-columns:.7rem minmax(0,1fr); gap:.35rem; padding:.26rem 0; }
+  .campus-maintenance-event > span { z-index:1; width:.42rem; height:.42rem; margin:.12rem; border:1px solid #7da5d7; border-radius:50%; background:#edf5ff; }
+  .campus-maintenance-event:not(:last-child)::after { position:absolute; top:.58rem; bottom:-.22rem; left:.32rem; width:1px; background:#dbe5f1; content:""; }
+  .campus-maintenance-event > div { display:flex; min-width:0; justify-content:space-between; gap:.4rem; }
+  .campus-maintenance-event strong { color:#52657f; font-size:.5rem; font-weight:650; line-height:1.35; }
+  .campus-maintenance-event time { flex:none; color:#8995a5; font-size:.46rem; }
   @media (max-width: 360px) { .campus-admin-metric-grid { gap:.3rem; } .campus-admin-metric { padding:.44rem; } .campus-admin-record { padding:.48rem; } }
+  @media (max-width: 360px) { .campus-my-complaint-filters { grid-template-columns:1fr 1fr; } .campus-my-complaint-filters .campus-admin-field:last-child { grid-column:1 / -1; } }
+  @media (max-width: 360px) { .campus-maintenance-filters { grid-template-columns:1fr 1fr; } .campus-maintenance-filters .campus-admin-field:last-child { grid-column:1 / -1; } }
 
   .campus-demo-places-heading h2,
   .campus-demo-place-detail-heading h2 {
@@ -2228,18 +2314,6 @@
     will-change: transform;
     transform: translateZ(0);
     backface-visibility: hidden;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .zentivo-nav-wrap,
-    .zentivo-hero .hero-title,
-    .zentivo-hero .hero-subtitle,
-    .zentivo-hero .hero-actions,
-    .zentivo-hero .hero-device,
-    .zentivo-hero .hero-assistant-card {
-      visibility: hidden;
-      opacity: 0;
-    }
   }
 
   .zentivo-hero::after {
@@ -5444,6 +5518,78 @@
       filter: saturate(1.25);
     }
   }
+
+  .campus-review-content { width:100%; min-width:0; padding-bottom:.75rem; }
+  .campus-review-heading-row { display:flex; min-width:0; align-items:flex-start; justify-content:space-between; gap:.45rem; margin:.12rem 0 .62rem; }
+  .campus-review-heading-row h2 { color:#14243c; font-size:1rem; font-weight:760; line-height:1.15; letter-spacing:-.035em; }
+  .campus-review-heading-row p { margin-top:.2rem; color:#718096; font-size:.57rem; line-height:1.4; }
+  .campus-review-secondary-button { display:inline-flex; flex:none; align-items:center; gap:.22rem; border:1px solid #dbe6f3; border-radius:.55rem; background:#fff; padding:.36rem .42rem; color:#2865ba; font-size:.49rem; font-weight:700; }
+  .campus-review-secondary-button svg { width:.7rem; height:.7rem; }
+  .campus-review-form { display:grid; min-width:0; gap:.54rem; }
+  .campus-review-field { display:grid; min-width:0; gap:.24rem; }
+  .campus-review-field > label, .campus-review-label { color:#31445e; font-size:.56rem; font-weight:750; }
+  .campus-review-field > label > span, .campus-review-label > span { color:#d14d4d; }
+  .campus-review-field input:not([type="checkbox"]), .campus-review-field textarea, .campus-review-field select { width:100%; min-width:0; border:1px solid #dfe7f1; border-radius:.62rem; background:#fff; padding:.48rem .55rem; color:#24364f; font-size:.56rem; outline:none; }
+  .campus-review-field input:focus, .campus-review-field textarea:focus, .campus-review-field select:focus { border-color:#81a9dd; box-shadow:0 0 0 2px #eaf2fd; }
+  .campus-review-field textarea { resize:vertical; min-height:4.3rem; line-height:1.45; }
+  .campus-review-place-picker { position:relative; display:flex; min-width:0; min-height:2.15rem; align-items:center; gap:.35rem; border:1px solid #dfe7f1; border-radius:.62rem; background:#fff; padding:0 .48rem; color:#8190a3; }
+  .campus-review-place-picker > svg { width:.76rem; height:.76rem; flex:none; }
+  .campus-review-place-picker input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:#24364f; font-size:.53rem; }
+  .campus-review-place-options { position:absolute; z-index:20; top:calc(100% + .2rem); right:0; left:0; max-height:10rem; overflow:auto; border:1px solid #dfe7f1; border-radius:.62rem; background:#fff; padding:.22rem; box-shadow:0 10px 26px #14243c20; }
+  .campus-review-place-options button { display:grid; width:100%; gap:.08rem; border:0; border-radius:.4rem; background:#fff; padding:.4rem; color:#31445e; text-align:left; }
+  .campus-review-place-options button:hover, .campus-review-place-options button[aria-selected="true"] { background:#f1f6fd; }
+  .campus-review-place-options strong { font-size:.54rem; }
+  .campus-review-place-options span, .campus-review-place-options p { color:#77869a; font-size:.48rem; }
+  .campus-review-field-hint, .campus-review-character-count { color:#8794a5; font-size:.47rem; }
+  .campus-review-character-count.is-invalid { color:#b54747; }
+  .campus-review-star-control { display:flex; min-width:0; align-items:center; gap:.08rem; }
+  .campus-review-star-control button { display:grid; width:1.35rem; height:1.35rem; flex:none; place-items:center; border:0; border-radius:.35rem; background:transparent; padding:.2rem; color:#cbd3de; }
+  .campus-review-star-control button:hover { background:#fff8e7; }
+  .campus-review-star-control button.is-selected { color:#e0a529; }
+  .campus-review-star-control button svg { width:.86rem; height:.86rem; }
+  .campus-review-rating-value { margin-left:.22rem; color:#718096; font-size:.49rem; white-space:nowrap; }
+  .campus-review-category-fieldset { display:grid; min-width:0; gap:.18rem; border:1px solid #e5ebf3; border-radius:.7rem; padding:.42rem .5rem; }
+  .campus-review-category-fieldset legend { padding:0 .15rem; color:#31445e; font-size:.54rem; font-weight:750; }
+  .campus-review-category-fieldset legend span, .campus-review-optional { margin-left:.2rem; color:#8a97a8; font-size:.45rem; font-weight:500; }
+  .campus-review-category-row { display:flex; min-width:0; align-items:center; justify-content:space-between; gap:.2rem; color:#56677e; font-size:.49rem; }
+  .campus-review-category-row .campus-review-star-control { gap:0; }
+  .campus-review-category-row .campus-review-star-control button { width:1.15rem; height:1.15rem; padding:.17rem; }
+  .campus-review-category-row .campus-review-star-control button svg { width:.72rem; height:.72rem; }
+  .campus-review-category-row .campus-review-rating-value { min-width:2.1rem; font-size:.43rem; }
+  .campus-review-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.42rem; }
+  .campus-review-confirmation { display:flex; min-width:0; align-items:flex-start; gap:.35rem; color:#56677e; font-size:.49rem; line-height:1.4; }
+  .campus-review-confirmation input { width:.78rem; height:.78rem; flex:none; margin:.04rem 0 0; accent-color:#3476c5; }
+  .campus-review-storage-note { color:#8895a6; font-size:.45rem; line-height:1.35; }
+  .campus-review-validation { border-radius:.5rem; background:#fff1f0; padding:.4rem .5rem; color:#a13939; font-size:.5rem; }
+  .campus-review-submit-button, .campus-review-success-actions button, .campus-review-empty button { min-height:2.05rem; border:0; border-radius:.62rem; background:#2865ba; padding:.48rem .65rem; color:#fff; font-size:.56rem; font-weight:750; }
+  .campus-review-submit-button:disabled { opacity:.7; }
+  .campus-review-success, .campus-review-empty { display:grid; justify-items:center; gap:.42rem; border:1px solid #e2ebf5; border-radius:.8rem; background:#fbfdff; padding:1rem .68rem; text-align:center; }
+  .campus-review-success > svg, .campus-review-empty > svg { width:1.6rem; height:1.6rem; color:#32805c; }
+  .campus-review-success h3, .campus-review-empty h3 { color:#1b2b43; font-size:.76rem; font-weight:750; }
+  .campus-review-success p, .campus-review-empty p { color:#718096; font-size:.53rem; line-height:1.4; }
+  .campus-review-success-actions { display:grid; width:100%; gap:.3rem; margin-top:.2rem; }
+  .campus-review-success-actions .is-secondary { border:1px solid #dce6f2; background:#fff; color:#2865ba; }
+  .campus-review-list { display:grid; gap:.4rem; }
+  .campus-review-list-card, .campus-review-detail-card { display:grid; min-width:0; gap:.28rem; border:1px solid #e2e9f2; border-radius:.76rem; background:#fff; padding:.58rem; box-shadow:0 5px 14px -12px #14243c70; color:#52657f; text-align:left; }
+  .campus-review-list-top { display:flex; min-width:0; justify-content:space-between; gap:.35rem; color:#1b2b43; font-size:.56rem; }
+  .campus-review-list-top strong { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .campus-review-list-top > span, .campus-review-detail-rating { display:inline-flex; flex:none; align-items:center; gap:.14rem; color:#b88117; font-weight:750; }
+  .campus-review-list-top svg, .campus-review-detail-rating svg { width:.72rem; height:.72rem; }
+  .campus-review-list-text, .campus-review-detail-card > p { color:#64758d; font-size:.53rem; line-height:1.42; }
+  .campus-review-list-card time, .campus-review-detail-card dd { color:#8a97a8; font-size:.47rem; }
+  .campus-review-open-label { color:#2865ba; font-size:.49rem; font-weight:700; }
+  .campus-review-detail-place { color:#1b2b43; font-size:.68rem; font-weight:750; }
+  .campus-review-detail-card dl { display:grid; gap:.2rem; margin:.2rem 0; }
+  .campus-review-detail-card dl > div { display:flex; justify-content:space-between; gap:.4rem; font-size:.49rem; }
+  .campus-review-detail-card dt { color:#718096; }
+  .campus-review-detail-categories { display:grid; gap:.22rem; border-top:1px solid #edf1f6; padding-top:.4rem; }
+  .campus-review-detail-categories h3 { color:#31445e; font-size:.53rem; }
+  .campus-review-detail-categories > div { display:flex; justify-content:space-between; gap:.3rem; color:#718096; font-size:.49rem; }
+  .campus-review-detail-categories strong { color:#31445e; }
+  .campus-review-place-summary { display:flex; align-items:center; justify-content:space-between; margin-bottom:.35rem; border-radius:.55rem; background:#f7f9fc; padding:.38rem .5rem; color:#718096; font-size:.51rem; }
+  .campus-review-first-review { display:flex; min-width:0; align-items:center; justify-content:space-between; gap:.3rem; border:1px dashed #dce6f2; border-radius:.65rem; padding:.48rem; color:#718096; font-size:.5rem; }
+  .campus-review-first-review button { display:inline-flex; flex:none; align-items:center; gap:.15rem; border:0; background:transparent; color:#2865ba; font-size:.49rem; font-weight:750; }
+  @media (max-width: 360px) { .campus-review-form-grid { grid-template-columns:1fr; } .campus-review-category-row { font-size:.46rem; } .campus-review-category-row .campus-review-rating-value { min-width:auto; } }
 
   @keyframes assistant-orb-listening {
     0% {

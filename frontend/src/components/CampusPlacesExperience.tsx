@@ -17,6 +17,7 @@ import {
   type DemoCampusPlace,
   type DemoPlaceCategory,
 } from "@/lib/demoPlaces";
+import type { SubmittedReview } from "@/lib/adminWorkspaceData";
 
 const categories: Array<"All" | DemoPlaceCategory> = [
   "All",
@@ -33,11 +34,18 @@ const categories: Array<"All" | DemoPlaceCategory> = [
 ];
 
 type CampusPlacesExperienceProps = {
+  reviews: SubmittedReview[];
   onBack: () => void;
   onSwitchRole: () => void;
+  onWriteReview: () => void;
 };
 
-export function CampusPlacesExperience({ onBack, onSwitchRole }: CampusPlacesExperienceProps) {
+export function CampusPlacesExperience({
+  reviews,
+  onBack,
+  onSwitchRole,
+  onWriteReview,
+}: CampusPlacesExperienceProps) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>("All");
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
@@ -79,7 +87,11 @@ export function CampusPlacesExperience({ onBack, onSwitchRole }: CampusPlacesExp
       </div>
 
       {selectedPlace ? (
-        <PlaceDetails place={selectedPlace} />
+        <PlaceDetails
+          place={selectedPlace}
+          reviews={reviews.filter((review) => review.placeId === selectedPlace.id)}
+          onWriteReview={onWriteReview}
+        />
       ) : (
         <section aria-labelledby="explore-places-title" className="campus-demo-places-listing">
           <div className="campus-demo-places-heading">
@@ -179,7 +191,18 @@ function PlaceCard({ place, onSelect }: { place: DemoCampusPlace; onSelect: () =
   );
 }
 
-function PlaceDetails({ place }: { place: DemoCampusPlace }) {
+function PlaceDetails({
+  place,
+  reviews,
+  onWriteReview,
+}: {
+  place: DemoCampusPlace;
+  reviews: SubmittedReview[];
+  onWriteReview: () => void;
+}) {
+  const average = reviews.length
+    ? reviews.reduce((sum, review) => sum + review.overallRating, 0) / reviews.length
+    : null;
   return (
     <article className="campus-demo-place-details" aria-labelledby="campus-demo-place-title">
       <header className="campus-demo-place-detail-heading">
@@ -225,7 +248,55 @@ function PlaceDetails({ place }: { place: DemoCampusPlace }) {
             <MessageSquareText className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <h3 id="place-reviews-title">Public reviews</h3>
+            <h3 id="place-reviews-title">Submitted reviews</h3>
+            <p>Reviews saved from this browser</p>
+          </div>
+        </div>
+        <div className="campus-review-place-summary">
+          <span className="campus-review-detail-rating">
+            <Star fill="currentColor" aria-hidden="true" />{" "}
+            {average === null ? "—" : average.toFixed(1)}
+          </span>
+          <span>
+            {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+          </span>
+        </div>
+        {reviews.length ? (
+          <div className="campus-demo-place-review-list">
+            {reviews.map((review) => (
+              <article className="campus-demo-place-review" key={review.id}>
+                <div className="campus-demo-place-review-meta">
+                  <span>{review.overallRating}/5 rating</span>
+                  <span className="campus-demo-place-review-rating">
+                    <Star className="h-3 w-3" fill="currentColor" aria-hidden="true" />{" "}
+                    {review.overallRating}/5
+                  </span>
+                </div>
+                <p>{review.text}</p>
+                <time>{new Date(review.submittedAt).toLocaleDateString()}</time>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="campus-review-first-review">
+            <p>Be the first to review this place.</p>
+            <button type="button" onClick={onWriteReview}>
+              Write a review <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </section>
+
+      <section
+        className="campus-demo-place-section"
+        aria-labelledby="place-illustrative-reviews-title"
+      >
+        <div className="campus-demo-place-section-heading">
+          <span className="campus-demo-place-section-icon">
+            <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 id="place-illustrative-reviews-title">Illustrative examples</h3>
             <p>Illustrative community feedback · not verified visitor reviews</p>
           </div>
         </div>

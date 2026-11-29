@@ -42,6 +42,7 @@ type Props = {
 };
 
 const statuses: ComplaintStatus[] = [
+  "Submitted",
   "Reported",
   "Under Review",
   "Assigned",
@@ -130,11 +131,25 @@ export function AdminWorkspaceExperience({ screen, state, onChange, onBack, onSw
         complaintId: updated.id,
         assignedStaffId: updated.assignedStaffId,
         description: updated.description,
-        priority: updated.priority,
+        priority: updated.priority ?? "Medium",
         status: "Assigned",
         assignedAt: new Date().toISOString().slice(0, 10),
         dueAt: new Date(Date.now() + 2 * 86_400_000).toISOString().slice(0, 10),
         evidence: null,
+        progressPercent: 0,
+        lastUpdatedAt: new Date().toISOString().slice(0, 10),
+        activityTimeline: [
+          {
+            id: `created-${updated.id}`,
+            label: "Maintenance activity created",
+            date: updated.reportedAt,
+          },
+          {
+            id: `assigned-${updated.id}`,
+            label: "Team assigned",
+            date: new Date().toISOString().slice(0, 10),
+          },
+        ],
       });
     }
     onChange(next);
@@ -602,8 +617,14 @@ function ComplaintRow({ complaint, onOpen }: { complaint: AdminComplaint; onOpen
 function StatusBadge({ status }: { status: string }) {
   return <span className="campus-admin-status">{status}</span>;
 }
-function PriorityBadge({ priority }: { priority: Priority }) {
-  return <span className={`campus-admin-priority is-${priority.toLowerCase()}`}>{priority}</span>;
+function PriorityBadge({ priority }: { priority: Priority | null }) {
+  return (
+    <span
+      className={`campus-admin-priority ${priority ? `is-${priority.toLowerCase()}` : "is-pending"}`}
+    >
+      {priority ?? "Awaiting assessment"}
+    </span>
+  );
 }
 function BarRow({ label, value, max }: { label: string; value: number; max: number }) {
   return (
@@ -638,15 +659,47 @@ function ComplaintDetails({
       <InfoLine label="Category" value={complaint.category} />
       <InfoLine label="Description" value={complaint.description} />
       <InfoLine label="Reported" value={complaint.reportedAt} />
+      {complaint.title && <InfoLine label="Title" value={complaint.title} />}
+      {complaint.aiAssessment?.status === "completed" && (
+        <>
+          <InfoLine
+            label="Original AI priority recommendation"
+            value={complaint.aiAssessment.recommendedPriority ?? "Unavailable"}
+          />
+          <InfoLine
+            label="AI detected category"
+            value={complaint.aiAssessment.detectedCategory ?? "Unavailable"}
+          />
+          {complaint.aiAssessment.reason && (
+            <InfoLine label="AI explanation" value={complaint.aiAssessment.reason} />
+          )}
+          {complaint.aiAssessment.suggestedAction && (
+            <InfoLine label="Suggested action" value={complaint.aiAssessment.suggestedAction} />
+          )}
+        </>
+      )}
+      {complaint.aiAssessment?.status === "failed" && (
+        <InfoLine
+          label="AI assessment"
+          value="Unavailable; the current priority can be set manually."
+        />
+      )}
       {complaint.resolutionDetails && (
         <InfoLine label="Resolution" value={complaint.resolutionDetails} />
       )}
       <label>
         Priority
         <select
-          value={complaint.priority}
-          onChange={(event) => onUpdate({ priority: event.target.value as Priority })}
+          value={complaint.priority ?? ""}
+          onChange={(event) =>
+            onUpdate({ priority: (event.target.value || null) as Priority | null })
+          }
         >
+          {!complaint.priority && (
+            <option value="" disabled>
+              Awaiting AI assessment
+            </option>
+          )}
           {priorities.map((priority) => (
             <option key={priority}>{priority}</option>
           ))}
